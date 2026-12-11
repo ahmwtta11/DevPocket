@@ -13,6 +13,7 @@ import { FavoritesPage } from '@/pages/FavoritesPage'
 import { RecentPage } from '@/pages/RecentPage'
 import { SettingsPage } from '@/pages/SettingsPage'
 import { AboutPage } from '@/pages/AboutPage'
+import { AiPage } from '@/pages/AiPage'
 import { ToolPage } from '@/pages/ToolPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 
@@ -43,6 +44,7 @@ function App() {
                 <Route path="recent" element={<RecentPage />} />
                 <Route path="settings" element={<SettingsPage />} />
                 <Route path="about" element={<AboutPage />} />
+              <Route path="ai" element={<AiPage />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Route>
             </Routes>

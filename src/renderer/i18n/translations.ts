@@ -40,6 +40,7 @@ const baseEn = {
   "nav.recent": "Recent Tools",
   "nav.settings": "Settings",
   "nav.about": "About",
+  "nav.ai": "AI Assistant",
   "nav.privacy": "Local-first. Private by default.",
   "nav.version": "v{version}",
   "page.dashboard": "Dashboard",
@@ -427,7 +428,20 @@ const baseEn = {
   "qr.error.M": "Medium · 15%",
   "qr.error.Q": "Quartile · 25%",
   "qr.error.H": "High · 30%",
-  "qr.fileName": "devpocket-qr.png"
+  "qr.fileName": "devpocket-qr.png",
+  "ai.title": "AI Assistant",
+  "ai.subtitle": "Ask the AI to do developer tasks. Uses Google Gemini with your own API key.",
+  "ai.settings": "Settings",
+  "ai.clear": "Clear",
+  "ai.apiKey": "Gemini API key",
+  "ai.model": "Model",
+  "ai.saveKey": "Save key",
+  "ai.keyHint": "Your key stays on this device and is sent only to Google.",
+  "ai.emptyTitle": "What can I do for you?",
+  "ai.emptyDesc": "Try: format this JSON, hash this text, generate a UUID, convert a timestamp.",
+  "ai.thinking": "Thinking…",
+  "ai.placeholder": "Ask anything… (Enter to send, Shift+Enter for new line)",
+  "ai.send": "Send"
 }
 
 const baseTr = {
@@ -468,6 +482,7 @@ const baseTr = {
   "nav.recent": "Son Araçlar",
   "nav.settings": "Ayarlar",
   "nav.about": "Hakkında",
+  "nav.ai": "Yapay Zeka",
   "nav.privacy": "Yerel öncelikli. Varsayılan olarak gizli.",
   "nav.version": "v{version}",
   "page.dashboard": "Panel",
@@ -855,7 +870,20 @@ const baseTr = {
   "qr.error.M": "Orta · %15",
   "qr.error.Q": "Çeyrek · %25",
   "qr.error.H": "Yüksek · %30",
-  "qr.fileName": "devpocket-qr.png"
+  "qr.fileName": "devpocket-qr.png",
+  "ai.title": "Yapay Zeka Asistanı",
+  "ai.subtitle": "Geliştirici işlerini yapay zekaya yaptır. Kendi API anahtarınla Google Gemini kullanır.",
+  "ai.settings": "Ayarlar",
+  "ai.clear": "Temizle",
+  "ai.apiKey": "Gemini API anahtarı",
+  "ai.model": "Model",
+  "ai.saveKey": "Anahtarı kaydet",
+  "ai.keyHint": "Anahtarın bu cihazda kalır ve yalnızca Google’a gönderilir.",
+  "ai.emptyTitle": "Senin için ne yapabilirim?",
+  "ai.emptyDesc": "Dene: bu JSON’u biçimlendir, bu metni hashle, UUID üret, zaman damgasını çevir.",
+  "ai.thinking": "Düşünüyor…",
+  "ai.placeholder": "Bir şey sor… (Göndermek için Enter, yeni satır için Shift+Enter)",
+  "ai.send": "Gönder"
 }
 
 export const en = { ...baseEn, ...extraEn }
