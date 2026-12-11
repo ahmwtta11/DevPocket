@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import {
   Check,
@@ -90,6 +90,54 @@ export function SettingsPage() {
   const addToast = useToastStore((state) => state.addToast)
   const info = useAppInfo((state) => state.info)
   const [confirmOpen, setConfirmOpen] = useState(false)
+  const [updateState, setUpdateState] = useState<string>('idle')
+  const [updateVersion, setUpdateVersion] = useState<string>('')
+  const [updatePercent, setUpdatePercent] = useState<number>(0)
+  const [updateMessage, setUpdateMessage] = useState<string>('')
+
+  useEffect(() => {
+    const unsubscribe = window.devpocket.onUpdateStatus((payload) => {
+      const state = String(payload.state ?? 'idle')
+      setUpdateState(state)
+      if (payload.version) setUpdateVersion(String(payload.version))
+      if (typeof payload.percent === 'number') setUpdatePercent(payload.percent)
+      if (payload.message) setUpdateMessage(String(payload.message))
+    })
+    return unsubscribe
+  }, [])
+
+  const handleCheckUpdates = async () => {
+    if (!info?.isPackaged) {
+      addToast(t('settings.updates.dev'), 'info')
+      return
+    }
+    setUpdateState('checking')
+    setUpdateMessage('')
+    try {
+      await window.devpocket.checkForUpdates()
+    } catch (error) {
+      setUpdateState('error')
+      setUpdateMessage(error instanceof Error ? error.message : String(error))
+    }
+  }
+
+  const handleDownloadUpdate = async () => {
+    try {
+      await window.devpocket.downloadUpdate()
+    } catch (error) {
+      setUpdateState('error')
+      setUpdateMessage(error instanceof Error ? error.message : String(error))
+    }
+  }
+
+  const handleInstallUpdate = async () => {
+    try {
+      await window.devpocket.quitAndInstall()
+    } catch (error) {
+      setUpdateState('error')
+      setUpdateMessage(error instanceof Error ? error.message : String(error))
+    }
+  }
 
   const handleReset = () => {
     resetPreferences()
@@ -279,6 +327,51 @@ export function SettingsPage() {
             <Button variant="danger" size="sm" onClick={() => setConfirmOpen(true)}>
               {t('settings.reset')}
             </Button>
+          </div>
+        </SectionCard>
+
+        <SectionCard
+          title={t('settings.updates.title')}
+          description={t('settings.updates.desc')}
+          icon={Monitor}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface/50 px-3.5 py-3">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent/10 text-accent-strong ring-1 ring-accent/15">
+                <Monitor size={14} aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-[12px] font-medium text-ink">
+                  {updateState === 'checking' && t('settings.updates.checking')}
+                  {updateState === 'available' && t('settings.updates.available', { version: updateVersion })}
+                  {updateState === 'not-available' && t('settings.updates.notAvailable')}
+                  {updateState === 'downloading' && t('settings.updates.downloading', { percent: updatePercent })}
+                  {updateState === 'downloaded' && t('settings.updates.ready')}
+                  {updateState === 'error' && (updateMessage || t('settings.updates.error'))}
+                  {(updateState === 'idle' || updateState === '') && t('settings.updates.desc')}
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              {updateState === 'available' && (
+                <Button variant="secondary" size="sm" onClick={() => void handleDownloadUpdate()}>
+                  {t('common.download')}
+                </Button>
+              )}
+              {updateState === 'downloaded' && (
+                <Button variant="primary" size="sm" onClick={() => void handleInstallUpdate()}>
+                  {t('settings.updates.install')}
+                </Button>
+              )}
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => void handleCheckUpdates()}
+                disabled={updateState === 'checking' || updateState === 'downloading'}
+              >
+                {t('settings.updates.check')}
+              </Button>
+            </div>
           </div>
         </SectionCard>
 

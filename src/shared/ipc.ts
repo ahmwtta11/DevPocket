@@ -60,4 +60,8 @@ export interface DevPocketApi {
   writeClipboardImage: (dataUrl: string) => Promise<boolean>
   setTitleBarTheme: (theme: TitleBarTheme) => Promise<boolean>
   httpRequest: (payload: HttpRequestPayload) => Promise<HttpResponseData>
+  checkForUpdates: () => Promise<boolean>
+  downloadUpdate: () => Promise<boolean>
+  quitAndInstall: () => Promise<boolean>
+  onUpdateStatus: (callback: (payload: Record<string, unknown>) => void) => () => void
 }

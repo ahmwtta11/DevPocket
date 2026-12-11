@@ -42,4 +42,8 @@ nsis:
 portable:
   artifactName: DevPocket-Portable-${version}.${ext}
   requestExecutionLevel: user
-publish: null
+publish:
+  provider: github
+  owner: ahmwtta11
+  repo: DevPocket
+  releaseType: release

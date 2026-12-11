@@ -14,6 +14,7 @@ import {
   type IpcMainInvokeEvent
 } from 'electron'
 import { z } from 'zod'
+import { autoUpdater } from 'electron-updater'
 import type {
   AppInfo,
   HashAlgorithm,
@@ -72,6 +73,22 @@ const httpRequestSchema = z.object({
 
 export function registerIpcHandlers(getMainWindow: () => BrowserWindow | null): () => void {
   const fileTokens = new Map<string, { path: string; name: string }>()
+
+  if (app.isPackaged) {
+    autoUpdater.autoDownload = false
+    const sendStatus = (payload: Record<string, unknown>) => {
+      const window = getMainWindow()
+      if (window && !window.isDestroyed()) window.webContents.send('update:status', payload)
+    }
+    autoUpdater.on('checking-for-update', () => sendStatus({ state: 'checking' }))
+    autoUpdater.on('update-available', (info) => sendStatus({ state: 'available', version: info.version }))
+    autoUpdater.on('update-not-available', () => sendStatus({ state: 'not-available' }))
+    autoUpdater.on('download-progress', (progress) =>
+      sendStatus({ state: 'downloading', percent: Math.round(progress.percent) })
+    )
+    autoUpdater.on('update-downloaded', () => sendStatus({ state: 'downloaded' }))
+    autoUpdater.on('error', (error) => sendStatus({ state: 'error', message: error.message }))
+  }
 
   function assertTrustedSender(event: IpcMainInvokeEvent): void {
     const window = getMainWindow()
@@ -236,6 +253,27 @@ export function registerIpcHandlers(getMainWindow: () => BrowserWindow | null): 
     }
   })
 
+  ipcMain.handle('app:check-for-updates', async (event): Promise<boolean> => {
+    assertTrustedSender(event)
+    if (!app.isPackaged) throw new Error('Updates are available only in the packaged app.')
+    await autoUpdater.checkForUpdates()
+    return true
+  })
+
+  ipcMain.handle('app:download-update', async (event): Promise<boolean> => {
+    assertTrustedSender(event)
+    if (!app.isPackaged) throw new Error('Updates are available only in the packaged app.')
+    await autoUpdater.downloadUpdate()
+    return true
+  })
+
+  ipcMain.handle('app:quit-and-install', (event): boolean => {
+    assertTrustedSender(event)
+    if (!app.isPackaged) throw new Error('Updates are available only in the packaged app.')
+    autoUpdater.quitAndInstall()
+    return true
+  })
+
   ipcMain.handle('window:titlebar-theme', (event, theme: unknown): boolean => {
     assertTrustedSender(event)
     const value: TitleBarTheme = titleBarThemeSchema.parse(theme)
@@ -258,7 +296,10 @@ export function registerIpcHandlers(getMainWindow: () => BrowserWindow | null): 
       'clipboard:write',
       'clipboard:write-image',
       'window:titlebar-theme',
-      'http:request'
+      'http:request',
+      'app:check-for-updates',
+      'app:download-update',
+      'app:quit-and-install'
     ]
     for (const channel of channels) ipcMain.removeHandler(channel)
     fileTokens.clear()
