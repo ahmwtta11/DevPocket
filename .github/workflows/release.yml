@@ -16,6 +16,7 @@ concurrency:
 jobs:
   windows:
     name: Test and package (Windows x64)
+    if: github.event_name == 'workflow_dispatch' || !contains(github.ref_name, '-')
     runs-on: windows-latest
     timeout-minutes: 45
 
