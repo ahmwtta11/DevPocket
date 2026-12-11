@@ -5,7 +5,6 @@ import {
   LayoutDashboard,
   Library,
   Settings,
-  Sparkles,
   Star
 } from 'lucide-react'
 import { useI18n } from '@/i18n'
@@ -21,8 +20,7 @@ const navItems = [
   { to: '/favorites', labelKey: 'nav.favorites', icon: Star, end: true },
   { to: '/recent', labelKey: 'nav.recent', icon: ClockArrowUp, end: true },
   { to: '/settings', labelKey: 'nav.settings', icon: Settings, end: true },
-  { to: '/about', labelKey: 'nav.about', icon: Info, end: true },
-  { to: '/ai', labelKey: 'nav.ai', icon: Sparkles, end: true }
+  { to: '/about', labelKey: 'nav.about', icon: Info, end: true }
 ] as const
 
 export function Sidebar() {
