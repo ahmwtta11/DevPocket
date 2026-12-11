@@ -24,36 +24,36 @@
 }
 
 :root {
-  --dp-canvas: #0b0d12;
-  --dp-surface: #11151d;
-  --dp-card: #171c26;
-  --dp-card-hover: #1b2130;
-  --dp-line: rgba(243, 244, 248, 0.08);
-  --dp-line-strong: rgba(243, 244, 248, 0.15);
-  --dp-text: #f3f4f8;
-  --dp-muted: #9299aa;
-  --dp-accent: #8b7cff;
-  --dp-accent-strong: #a79bff;
-  --dp-on-accent: #0b0d12;
-  --dp-teal: #45d6b5;
+  --dp-canvas: #050505;
+  --dp-surface: #0b0b0b;
+  --dp-card: #111111;
+  --dp-card-hover: #161616;
+  --dp-line: rgba(255, 255, 255, 0.08);
+  --dp-line-strong: rgba(255, 255, 255, 0.16);
+  --dp-text: #f5f5fa;
+  --dp-muted: #a3a3a3;
+  --dp-accent: #ffffff;
+  --dp-accent-strong: #e5e5e5;
+  --dp-on-accent: #050505;
+  --dp-teal: #d4d4d4;
   --dp-danger: #ff7a8a;
   --dp-warning: #f5c451;
-  --dp-success: #45d6b5;
-  --dp-hover: rgba(243, 244, 248, 0.055);
-  --dp-code: #0e1219;
-  --dp-scroll: rgba(243, 244, 248, 0.18);
-  --dp-selection: rgba(139, 124, 255, 0.28);
-  --dp-grid-dot: rgba(243, 244, 248, 0.055);
-  --dp-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.025) inset,
-    0 20px 50px rgba(0, 0, 0, 0.12);
-  --dp-glow: rgba(139, 124, 255, 0.08);
-  --dp-window-bg: #0b0d12;
-  --dp-json-key: #86b7ff;
-  --dp-json-string: #5addbe;
-  --dp-json-number: #f2c36b;
-  --dp-json-bool: #b5aaff;
+  --dp-success: #d4d4d4;
+  --dp-hover: rgba(255, 255, 255, 0.055);
+  --dp-code: #0a0a0a;
+  --dp-scroll: rgba(255, 255, 255, 0.18);
+  --dp-selection: rgba(255, 255, 255, 0.18);
+  --dp-grid-dot: rgba(255, 255, 255, 0.05);
+  --dp-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 20px 50px rgba(0, 0, 0, 0.45);
+  --dp-glow: rgba(255, 255, 255, 0.06);
+  --dp-window-bg: #050505;
+  --dp-json-key: #d4d4d4;
+  --dp-json-string: #e5e5e5;
+  --dp-json-number: #f5c451;
+  --dp-json-bool: #d4d4d4;
   --dp-json-null: #ff9ab1;
-  --dp-json-punct: #7f8798;
+  --dp-json-punct: #7f7f7f;
 }
 
 .light {
@@ -257,7 +257,7 @@
   .app-backdrop {
     background:
       radial-gradient(1100px 480px at 28% -20%, var(--dp-glow), transparent 65%),
-      radial-gradient(700px 420px at 100% 10%, rgba(69, 214, 181, 0.035), transparent 70%),
+      radial-gradient(700px 420px at 100% 10%, rgba(255, 255, 255, 0.025), transparent 70%),
       var(--dp-canvas);
   }
 
