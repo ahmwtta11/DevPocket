@@ -91,15 +91,15 @@ async function main() {
   const logoIcon = pngBuffers.get(128).toString('base64')
   await writeFile(
     resolve(root, 'brand/logo.svg'),
-    logoSvg(logoIcon, { textColor: '#F3F4F8', accentColor: '#A79BFF' })
+    logoSvg(logoIcon, { textColor: '#FFFFFF', accentColor: '#A3A3A3' })
   )
   await writeFile(
     resolve(root, 'brand/logo-dark.svg'),
-    logoSvg(logoIcon, { textColor: '#F3F4F8', accentColor: '#A79BFF' })
+    logoSvg(logoIcon, { textColor: '#FFFFFF', accentColor: '#A3A3A3' })
   )
   await writeFile(
     resolve(root, 'brand/logo-light.svg'),
-    logoSvg(logoIcon, { textColor: '#151823', accentColor: '#6E5FFF' })
+    logoSvg(logoIcon, { textColor: '#0A0A0A', accentColor: '#525252' })
   )
   await writeFile(resolve(root, 'brand/favicon.svg'), faviconSvg(pngBuffers.get(64).toString('base64')))
   await writeFile(resolve(root, 'brand/app-icon.svg'), iconSvg(pngBuffers.get(512).toString('base64')))
@@ -108,7 +108,7 @@ async function main() {
   await copyFile(resolve(root, 'brand/app-icon.svg'), resolve(root, 'public/app-icon.svg'))
 
   console.log(
-    `Generated neon icon PNG (${sizes.join(', ')}), ICO (${icoSizes.join(', ')}), logos, favicon and brand mark.`
+    `Generated monochrome chrome icon PNG (${sizes.join(', ')}), ICO (${icoSizes.join(', ')}), logos, favicon and brand mark.`
   )
 }
 

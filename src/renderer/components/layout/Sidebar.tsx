@@ -29,7 +29,7 @@ export function Sidebar() {
   const favoriteCount = usePreferences((state) => state.favorites.length)
 
   return (
-    <aside className="flex h-full w-[232px] shrink-0 flex-col border-r border-line bg-surface/45">
+    <aside className="flex h-full w-[232px] shrink-0 flex-col border-r border-line bg-surface/65 backdrop-blur-2xl">
       <div className="titlebar-drag flex h-12 shrink-0 items-center px-4">
         <Brand />
       </div>

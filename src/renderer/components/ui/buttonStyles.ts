@@ -15,12 +15,12 @@ const base =
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    'border border-transparent bg-accent text-on-accent shadow-[0_8px_24px_rgba(139,124,255,0.18)] hover:bg-accent-strong',
+    'border border-transparent bg-accent text-on-accent shadow-[0_8px_24px_rgba(255,255,255,0.10)] hover:bg-accent-strong',
   secondary:
-    'border border-line bg-card text-ink hover:border-line-strong hover:bg-card-hover',
+    'border border-line bg-card/85 text-ink backdrop-blur-md hover:border-line-strong hover:bg-card-hover',
   ghost: 'border border-transparent text-muted hover:bg-hover hover:text-ink',
   subtle:
-    'border border-accent/15 bg-accent/10 text-accent-strong hover:border-accent/25 hover:bg-accent/15',
+    'border border-line-strong bg-accent/10 text-ink hover:border-line-strong hover:bg-accent/15',
   danger:
     'border border-danger/20 bg-danger/10 text-danger hover:border-danger/30 hover:bg-danger/15'
 }

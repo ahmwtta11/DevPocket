@@ -31,10 +31,10 @@ export function Brand({ compact = false }: { compact?: boolean }) {
         compact && 'justify-center'
       )}
     >
-      <BrandMark size={compact ? 32 : 36} className="shadow-[0_4px_18px_rgba(139,124,255,0.28)]" />
+      <BrandMark size={compact ? 32 : 36} className="ring-1 ring-line-strong shadow-[0_6px_18px_rgba(0,0,0,0.45)]" />
       {!compact && (
         <span className="truncate text-[17px] font-semibold tracking-[-0.035em] text-ink">
-          Dev<span className="text-accent-strong">Pocket</span>
+          Dev<span className="text-muted">Pocket</span>
         </span>
       )}
     </Link>

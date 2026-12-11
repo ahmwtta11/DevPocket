@@ -43,7 +43,7 @@ export function TopBar() {
   const ThemeIcon = theme === 'light' ? Sun : theme === 'system' ? Monitor : Moon
 
   return (
-    <header className="titlebar-drag flex h-12 shrink-0 items-center gap-3 border-b border-line bg-canvas/80 px-4 backdrop-blur-xl lg:px-5">
+    <header className="titlebar-drag flex h-12 shrink-0 items-center gap-3 border-b border-line bg-surface/65 px-4 shadow-[inset_0_-1px_0_rgba(255,255,255,0.06)] backdrop-blur-2xl lg:px-5">
       <div className="hidden min-w-[150px] max-w-[210px] truncate xl:block">
         <span className="text-[12px] font-medium tracking-[-0.01em] text-muted">{pageTitle}</span>
       </div>

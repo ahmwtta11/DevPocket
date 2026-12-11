@@ -11,6 +11,12 @@ export function WelcomeDialog() {
   const firstLaunchDone = usePreferences((state) => state.firstLaunchDone)
   const setFirstLaunchDone = usePreferences((state) => state.setFirstLaunchDone)
   const setLanguage = usePreferences((state) => state.setLanguage)
+  const isWebDemo =
+    typeof window !== 'undefined' &&
+    !window.devpocket &&
+    new URLSearchParams(window.location.search).get('demo') === '1'
+
+  if (isWebDemo) return null
 
   const features = [
     { icon: LockKeyhole, title: t('welcome.localTitle'), desc: t('welcome.localDesc') },

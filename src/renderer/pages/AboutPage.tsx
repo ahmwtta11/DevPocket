@@ -11,6 +11,7 @@ import { useI18n } from '@/i18n'
 import { useAppInfo } from '@/stores/app-info'
 import { tools } from '@/data/tools'
 import { BrandMark } from '@/components/BrandMark'
+import brandBannerUrl from '@/assets/brand-banner.png'
 import { Kbd } from '@/components/Kbd'
 import { cn } from '@/lib/utils'
 
@@ -35,7 +36,7 @@ export function AboutPage() {
 
   return (
     <div className="mx-auto max-w-4xl">
-      <section className="relative overflow-hidden rounded-2xl border border-line bg-card p-6 shadow-[0_20px_60px_rgba(0,0,0,0.1)] sm:p-8">
+      <section className="dp-card relative overflow-hidden p-6 sm:p-8">
         <div className="dot-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
         <div
           className="pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-accent/10 blur-3xl"
@@ -43,7 +44,7 @@ export function AboutPage() {
         />
         <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center">
           <div className="shrink-0">
-            <BrandMark size={84} className="drop-shadow-[0_16px_32px_rgba(139,124,255,0.16)]" />
+            <BrandMark size={84} className="ring-1 ring-line-strong shadow-[0_16px_32px_rgba(0,0,0,0.45)]" />
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
@@ -165,15 +166,28 @@ export function AboutPage() {
         </p>
       </section>
 
-      <div className="mt-4 flex justify-center">
+      <div className="dp-card mt-4 flex flex-col items-center justify-between gap-4 p-5 sm:flex-row">
+        <div className="flex items-center gap-4">
+          <img
+            src={brandBannerUrl}
+            alt="DevPocket"
+            className="h-12 w-auto rounded-lg object-contain mix-blend-lighten"
+          />
+          <div>
+            <p className="text-[12px] font-semibold text-ink">
+              {t('about.title')} · devpocket1-eta.vercel.app
+            </p>
+            <p className="mt-0.5 text-[11px] text-muted">{t('about.subtitle')}</p>
+          </div>
+        </div>
         <a
           href="https://devpocket1-eta.vercel.app"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-xl border border-line bg-card px-4 py-2 text-[12px] font-medium text-ink transition hover:bg-card-hover"
+          className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-transparent bg-accent px-4 py-2 text-[12px] font-semibold text-on-accent transition hover:bg-accent-strong"
         >
           <Globe size={14} aria-hidden="true" />
-          Website
+          https://devpocket1-eta.vercel.app
         </a>
       </div>
 

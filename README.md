@@ -11,10 +11,10 @@
 </p>
 
 <p align="center">
-  <img alt="Version 1.2.0" src="https://img.shields.io/badge/version-1.2.0-8B7CFF" />
-  <img alt="Windows 10 and 11" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-45D6B5" />
-  <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-5AA7FF" />
-  <img alt="Offline by design" src="https://img.shields.io/badge/network-not%20required-F0B55A" />
+  <img alt="Version 1.4.0" src="https://img.shields.io/badge/version-1.4.0-ffffff" />
+  <img alt="Windows 10 and 11" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-d4d4d8" />
+  <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-a1a1aa" />
+  <img alt="Offline by design" src="https://img.shields.io/badge/network-not%20required-52525b" />
 </p>
 
 ---

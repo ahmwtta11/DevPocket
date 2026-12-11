@@ -24,69 +24,69 @@
 }
 
 :root {
-  --dp-canvas: #050505;
-  --dp-surface: #0b0b0b;
-  --dp-card: #111111;
-  --dp-card-hover: #161616;
-  --dp-line: rgba(255, 255, 255, 0.08);
-  --dp-line-strong: rgba(255, 255, 255, 0.16);
-  --dp-text: #f5f5fa;
-  --dp-muted: #a3a3a3;
+  --dp-canvas: #050506;
+  --dp-surface: #0d0d10;
+  --dp-card: #131317;
+  --dp-card-hover: #19191e;
+  --dp-line: rgba(255, 255, 255, 0.11);
+  --dp-line-strong: rgba(255, 255, 255, 0.22);
+  --dp-text: #ffffff;
+  --dp-muted: #a1a1aa;
   --dp-accent: #ffffff;
-  --dp-accent-strong: #e5e5e5;
-  --dp-on-accent: #050505;
-  --dp-teal: #d4d4d4;
+  --dp-accent-strong: #e4e4e7;
+  --dp-on-accent: #09090b;
+  --dp-teal: #d4d4d8;
   --dp-danger: #ff7a8a;
   --dp-warning: #f5c451;
-  --dp-success: #d4d4d4;
-  --dp-hover: rgba(255, 255, 255, 0.055);
-  --dp-code: #0a0a0a;
-  --dp-scroll: rgba(255, 255, 255, 0.18);
-  --dp-selection: rgba(255, 255, 255, 0.18);
-  --dp-grid-dot: rgba(255, 255, 255, 0.05);
-  --dp-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
-    0 20px 50px rgba(0, 0, 0, 0.45);
-  --dp-glow: rgba(255, 255, 255, 0.06);
-  --dp-window-bg: #050505;
-  --dp-json-key: #d4d4d4;
-  --dp-json-string: #e5e5e5;
-  --dp-json-number: #f5c451;
-  --dp-json-bool: #d4d4d4;
+  --dp-success: #e4e4e7;
+  --dp-hover: rgba(255, 255, 255, 0.065);
+  --dp-code: #0a0a0c;
+  --dp-scroll: rgba(255, 255, 255, 0.20);
+  --dp-selection: rgba(255, 255, 255, 0.20);
+  --dp-grid-dot: rgba(255, 255, 255, 0.055);
+  --dp-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.10) inset,
+    0 20px 54px rgba(0, 0, 0, 0.50);
+  --dp-glow: rgba(255, 255, 255, 0.08);
+  --dp-window-bg: #050506;
+  --dp-json-key: #e4e4e7;
+  --dp-json-string: #ffffff;
+  --dp-json-number: #d4d4d8;
+  --dp-json-bool: #a1a1aa;
   --dp-json-null: #ff9ab1;
-  --dp-json-punct: #7f7f7f;
+  --dp-json-punct: #71717a;
 }
 
 .light {
-  --dp-canvas: #f4f5f9;
-  --dp-surface: #eef0f6;
+  --dp-canvas: #f4f4f6;
+  --dp-surface: #e9e9ee;
   --dp-card: #ffffff;
-  --dp-card-hover: #f8f9fc;
-  --dp-line: rgba(19, 27, 44, 0.09);
-  --dp-line-strong: rgba(19, 27, 44, 0.16);
-  --dp-text: #151823;
-  --dp-muted: #636b7c;
-  --dp-accent: #6557e8;
-  --dp-accent-strong: #5546da;
+  --dp-card-hover: #f8f8fa;
+  --dp-line: rgba(9, 9, 11, 0.10);
+  --dp-line-strong: rgba(9, 9, 11, 0.19);
+  --dp-text: #09090b;
+  --dp-muted: #52525b;
+  --dp-accent: #09090b;
+  --dp-accent-strong: #27272a;
   --dp-on-accent: #ffffff;
-  --dp-teal: #0d937a;
+  --dp-teal: #3f3f46;
   --dp-danger: #cf354e;
   --dp-warning: #966400;
-  --dp-success: #0d937a;
-  --dp-hover: rgba(19, 27, 44, 0.045);
-  --dp-code: #f8f9fc;
-  --dp-scroll: rgba(19, 27, 44, 0.2);
-  --dp-selection: rgba(101, 87, 232, 0.18);
-  --dp-grid-dot: rgba(19, 27, 44, 0.055);
-  --dp-card-shadow: 0 1px 2px rgba(16, 24, 40, 0.03),
-    0 12px 36px rgba(16, 24, 40, 0.045);
-  --dp-glow: rgba(101, 87, 232, 0.06);
-  --dp-window-bg: #f7f8fb;
-  --dp-json-key: #2458c5;
-  --dp-json-string: #087f6b;
-  --dp-json-number: #9a6200;
-  --dp-json-bool: #5546da;
+  --dp-success: #18181b;
+  --dp-hover: rgba(9, 9, 11, 0.055);
+  --dp-code: #f8f8fa;
+  --dp-scroll: rgba(9, 9, 11, 0.22);
+  --dp-selection: rgba(9, 9, 11, 0.14);
+  --dp-grid-dot: rgba(9, 9, 11, 0.055);
+  --dp-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) inset,
+    0 14px 36px rgba(9, 9, 11, 0.06);
+  --dp-glow: rgba(9, 9, 11, 0.05);
+  --dp-window-bg: #f4f4f6;
+  --dp-json-key: #18181b;
+  --dp-json-string: #3f3f46;
+  --dp-json-number: #52525b;
+  --dp-json-bool: #09090b;
   --dp-json-null: #b42348;
-  --dp-json-punct: #7b8394;
+  --dp-json-punct: #71717a;
 }
 
 @layer base {
@@ -161,16 +161,20 @@
 
 @layer components {
   .dp-card {
-    background: var(--dp-card);
+    background: linear-gradient(180deg, color-mix(in oklab, var(--dp-card) 82%, white 4%), color-mix(in oklab, var(--dp-card) 72%, transparent));
     border: 1px solid var(--dp-line);
     border-radius: 1rem;
+    backdrop-filter: blur(20px) saturate(120%);
+    -webkit-backdrop-filter: blur(20px) saturate(120%);
     box-shadow: var(--dp-card-shadow);
   }
 
   .dp-panel {
-    background: var(--dp-surface);
+    background: color-mix(in oklab, var(--dp-surface) 78%, transparent);
     border: 1px solid var(--dp-line);
     border-radius: 0.875rem;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
   }
 
   .dp-input {
@@ -256,8 +260,8 @@
 
   .app-backdrop {
     background:
-      radial-gradient(1100px 480px at 28% -20%, var(--dp-glow), transparent 65%),
-      radial-gradient(700px 420px at 100% 10%, rgba(255, 255, 255, 0.025), transparent 70%),
+      radial-gradient(1100px 520px at 26% -18%, var(--dp-glow), transparent 65%),
+      radial-gradient(740px 440px at 100% 10%, var(--dp-glow), transparent 72%),
       var(--dp-canvas);
   }
 

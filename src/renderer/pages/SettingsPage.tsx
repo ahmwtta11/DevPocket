@@ -96,6 +96,7 @@ export function SettingsPage() {
   const [updateMessage, setUpdateMessage] = useState<string>('')
 
   useEffect(() => {
+    if (!window.devpocket?.onUpdateStatus) return undefined
     const unsubscribe = window.devpocket.onUpdateStatus((payload) => {
       const state = String(payload.state ?? 'idle')
       setUpdateState(state)

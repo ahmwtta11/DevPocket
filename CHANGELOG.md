@@ -2,6 +2,23 @@
 
 All notable changes to DevPocket are documented here. The project follows [Semantic Versioning](https://semver.org/) and the format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 1.4.0 - 2026-12-11
+
+Monochrome glass redesign, new metallic DevPocket brand mark, external website link support on the About page, and browser demo compatibility.
+
+### Changed
+
+- Applied a monochrome black, gray, and white frosted-glass theme across dark and light modes, titlebar overlay, sidebar, top bar, cards, and modals.
+- Replaced all application, installer, taskbar, and in-app brand icons with the new metallic chrome DevPocket emblem and banner.
+- Added safe external `https://` opening in `setWindowOpenHandler` so the About page website link (`https://devpocket1-eta.vercel.app`) launches in the default browser.
+- Added browser fallback support for file export and Web Demo mode (`vite.web.config.ts`).
+
+## 1.3.0 - 2026-12-11
+
+### Added
+
+- In-app auto-updater (`electron-updater`) with Settings controls to check, download, and install updates.
+
 ## 1.2.0 - 2026-12-11
 
 Fifty-five new tools join the toolkit, and the interface gains grouped browsing, a category rail, related tools, and Markdown styles.

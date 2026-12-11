@@ -1,5 +1,5 @@
 import { join } from 'node:path'
-import { app, BrowserWindow, Menu, session } from 'electron'
+import { app, BrowserWindow, Menu, session, shell } from 'electron'
 import { registerIpcHandlers } from './ipc'
 
 const isDev = !app.isPackaged
@@ -37,13 +37,13 @@ function createWindow(): void {
     minWidth: 1024,
     minHeight: 700,
     show: false,
-    backgroundColor: '#0B0D12',
+    backgroundColor: '#050506',
     autoHideMenuBar: true,
     icon: getIconPath(),
     titleBarStyle: 'hidden',
     titleBarOverlay: {
-      color: '#0B0D12',
-      symbolColor: '#F3F4F8',
+      color: '#050506',
+      symbolColor: '#FFFFFF',
       height: 48
     },
     webPreferences: {
@@ -66,7 +66,17 @@ function createWindow(): void {
     mainWindow = null
   })
 
-  mainWindow.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
+  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+    try {
+      const parsed = new URL(url)
+      if (parsed.protocol === 'https:') {
+        void shell.openExternal(url)
+      }
+    } catch {
+      // Ignore invalid external URLs
+    }
+    return { action: 'deny' }
+  })
   mainWindow.webContents.on('will-navigate', (event, url) => {
     const currentUrl = mainWindow?.webContents.getURL()
     if (url === currentUrl) return

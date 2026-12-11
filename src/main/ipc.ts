@@ -280,8 +280,8 @@ export function registerIpcHandlers(getMainWindow: () => BrowserWindow | null): 
     const window = getMainWindow()
     if (!window || window.isDestroyed()) return false
     window.setTitleBarOverlay({
-      color: value === 'dark' ? '#0B0D12' : '#F7F8FB',
-      symbolColor: value === 'dark' ? '#F3F4F8' : '#151823',
+      color: value === 'dark' ? '#050506' : '#F4F4F6',
+      symbolColor: value === 'dark' ? '#FFFFFF' : '#09090B',
       height: 48
     })
     return true

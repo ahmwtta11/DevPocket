@@ -75,15 +75,15 @@ export function DashboardPage() {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        className="relative overflow-hidden rounded-2xl border border-line bg-card shadow-[0_20px_70px_rgba(0,0,0,0.12)]"
+        className="dp-card relative overflow-hidden"
       >
-        <div className="dot-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
+        <div className="dot-grid pointer-events-none absolute inset-0 opacity-45" aria-hidden="true" />
         <div
-          className="pointer-events-none absolute -left-24 -top-40 h-[420px] w-[420px] rounded-full bg-accent/12 blur-3xl"
+          className="pointer-events-none absolute -left-24 -top-40 h-[420px] w-[420px] rounded-full bg-accent/10 blur-3xl"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -bottom-48 right-0 h-[380px] w-[420px] rounded-full bg-teal/8 blur-3xl"
+          className="pointer-events-none absolute -bottom-48 right-0 h-[380px] w-[420px] rounded-full bg-accent/6 blur-3xl"
           aria-hidden="true"
         />
 
@@ -115,7 +115,7 @@ export function DashboardPage() {
             <h1 className="mt-2 max-w-2xl text-[34px] font-semibold leading-[1.04] tracking-[-0.05em] text-ink sm:text-[44px]">
               {t('dashboard.heroTitle')}
               <br />
-              <span className="bg-gradient-to-r from-accent-strong via-[#B7AEFF] to-teal bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-ink via-accent-strong to-muted bg-clip-text text-transparent">
                 {t('dashboard.heroAccent')}
               </span>
             </h1>

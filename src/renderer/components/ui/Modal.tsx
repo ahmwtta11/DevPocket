@@ -104,7 +104,7 @@ export function Modal({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.16 }}
-        className="absolute inset-0 bg-[#05070B]/72 backdrop-blur-[4px]"
+        className="absolute inset-0 bg-black/70 backdrop-blur-[6px]"
         aria-hidden="true"
         onClick={() => {
           if (closeOnOverlay) onClose()

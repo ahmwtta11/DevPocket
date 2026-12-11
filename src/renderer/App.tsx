@@ -18,8 +18,17 @@ import { NotFoundPage } from '@/pages/NotFoundPage'
 
 function App() {
   const language = usePreferences((state) => state.language)
+  const setLanguage = usePreferences((state) => state.setLanguage)
   const loadAppInfo = useAppInfo((state) => state.load)
   useTheme()
+
+  useEffect(() => {
+    if (window.devpocket) return
+    const paramLang = new URLSearchParams(window.location.search).get('lang')
+    if (paramLang === 'tr' || paramLang === 'en') {
+      setLanguage(paramLang)
+    }
+  }, [setLanguage])
 
   useEffect(() => {
     document.documentElement.lang = language
