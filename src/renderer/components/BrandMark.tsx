@@ -1,0 +1,42 @@
+import { Link } from 'react-router-dom'
+import brandMarkUrl from '@/assets/brand-mark.png'
+import { cn } from '@/lib/utils'
+
+interface BrandMarkProps {
+  size?: number
+  className?: string
+}
+
+export function BrandMark({ size = 34, className }: BrandMarkProps) {
+  return (
+    <img
+      src={brandMarkUrl}
+      width={size}
+      height={size}
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+      className={cn('shrink-0 rounded-[23%] object-cover', className)}
+    />
+  )
+}
+
+export function Brand({ compact = false }: { compact?: boolean }) {
+  return (
+    <Link
+      to="/"
+      aria-label="DevPocket dashboard"
+      className={cn(
+        'titlebar-no-drag flex min-w-0 items-center gap-2.5 rounded-lg transition-opacity hover:opacity-90',
+        compact && 'justify-center'
+      )}
+    >
+      <BrandMark size={compact ? 32 : 36} className="shadow-[0_4px_18px_rgba(139,124,255,0.28)]" />
+      {!compact && (
+        <span className="truncate text-[17px] font-semibold tracking-[-0.035em] text-ink">
+          Dev<span className="text-accent-strong">Pocket</span>
+        </span>
+      )}
+    </Link>
+  )
+}

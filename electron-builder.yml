@@ -1,0 +1,45 @@
+appId: com.devpocket.app
+productName: DevPocket
+copyright: Copyright © 2026 DevPocket Open Source
+asar: true
+compression: normal
+npmRebuild: false
+directories:
+  buildResources: build
+  output: release
+files:
+  - out/**/*
+  - package.json
+  - '!**/*.map'
+extraResources:
+  - from: build/icon.png
+    to: icon.png
+win:
+  icon: build/icon.ico
+  executableName: DevPocket
+  requestedExecutionLevel: asInvoker
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  artifactName: DevPocket-Setup-${version}.${ext}
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: DevPocket
+  uninstallDisplayName: DevPocket ${version}
+  deleteAppDataOnUninstall: false
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+portable:
+  artifactName: DevPocket-Portable-${version}.${ext}
+  requestExecutionLevel: user
+publish: null

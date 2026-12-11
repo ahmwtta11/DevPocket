@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build output
+out/
+dist/
+release/
+coverage/
+*.tsbuildinfo
+
+# Tests
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Logs and local files
+*.log
+npm-debug.log*
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+
+# Local screenshots from failed runs
+tests/e2e/screenshots/failure-*.png
+
+# Tool metadata
+.freebuff/
