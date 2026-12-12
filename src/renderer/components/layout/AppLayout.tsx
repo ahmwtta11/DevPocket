@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { cn } from '@/lib/utils'
 import { Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { usePreferences } from '@/stores/preferences'
@@ -15,6 +16,7 @@ export function AppLayout() {
   const mainRef = useRef<HTMLElement>(null)
   const language = usePreferences((state) => state.language)
   const { t } = useI18n()
+  const isStudio = location.pathname === '/studio'
   useGlobalHotkeys()
 
   useEffect(() => {
@@ -29,9 +31,17 @@ export function AppLayout() {
         <main
           ref={mainRef}
           id="main-content"
-          className="app-backdrop relative flex-1 overflow-y-auto"
+          className={cn(
+            'app-backdrop relative flex-1',
+            isStudio ? 'overflow-hidden' : 'overflow-y-auto'
+          )}
         >
-          <div className="mx-auto min-h-full w-full max-w-[1400px] px-6 py-7 lg:px-8 lg:py-8">
+          <div
+            className={cn(
+              'w-full',
+              isStudio ? 'h-full' : 'mx-auto min-h-full max-w-[1400px] px-6 py-7 lg:px-8 lg:py-8'
+            )}
+          >
             <ErrorBoundary language={language} key={location.pathname}>
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
@@ -46,7 +56,9 @@ export function AppLayout() {
               </AnimatePresence>
             </ErrorBoundary>
           </div>
-          <div className="pointer-events-none fixed bottom-0 left-[232px] right-0 h-16 bg-gradient-to-t from-canvas/60 to-transparent" />
+          {!isStudio && (
+            <div className="pointer-events-none fixed bottom-0 left-[232px] right-0 h-16 bg-gradient-to-t from-canvas/60 to-transparent" />
+          )}
         </main>
       </div>
       <span className="sr-only">{t('common.localOnly')}</span>

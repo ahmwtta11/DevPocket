@@ -2,6 +2,24 @@
 
 All notable changes to DevPocket are documented here. The project follows [Semantic Versioning](https://semver.org/) and the format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 1.4.1 - 2026-12-12
+
+Built-in code studio: file explorer, multi-language editor, terminal, runner, Git panel, AI assistant, and HTML preview.
+
+### Added
+
+- New Studio page with a folder explorer, open/save files, new file and folder actions.
+- CodeMirror editor with syntax highlighting for more than 40 languages and per-file tabs.
+- Integrated terminal for PowerShell, CMD, and Bash with a persistent session.
+- Run button for Python, JavaScript, PowerShell, and shell files, with a live output panel.
+- Git panel with branch, changed files, staging, commit, and recent commits.
+- AI panel to explain or fix code and to chat about the open file.
+- Studio settings for font size, tab size, wrapping, line numbers, auto-save, Python command, shell, and AI key, address, and model.
+- HTML and SVG preview in a separate window.
+- Studio takes the full app area instead of a fixed-height panel.
+- AI provider picker: OpenAI, Google Gemini, Groq, OpenRouter, or a custom OpenAI-compatible address, each with suggested models, plus a free-text model field.
+- Quick open with Ctrl+P, save all with Ctrl+Shift+S, JSON format button, file rename and delete from the tree right-click menu, and a status bar with word and character counts.
+
 ## 1.4.0 - 2026-12-11
 
 Monochrome glass redesign, new metallic DevPocket brand mark, external website link support on the About page, and browser demo compatibility.

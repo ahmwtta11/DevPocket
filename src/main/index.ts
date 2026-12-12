@@ -1,11 +1,13 @@
 import { join } from 'node:path'
 import { app, BrowserWindow, Menu, session, shell } from 'electron'
 import { registerIpcHandlers } from './ipc'
+import { registerStudioHandlers } from './studio'
 
 const isDev = !app.isPackaged
 const devServerUrl = process.env.ELECTRON_RENDERER_URL
 let mainWindow: BrowserWindow | null = null
 let disposeIpc: (() => void) | null = null
+let disposeStudio: (() => void) | null = null
 
 if (!app.isPackaged && process.env.DEVPOCKET_USER_DATA) {
   app.setPath('userData', process.env.DEVPOCKET_USER_DATA)
@@ -95,6 +97,7 @@ function createWindow(): void {
   }
 
   disposeIpc = registerIpcHandlers(() => mainWindow)
+  disposeStudio = registerStudioHandlers(() => mainWindow)
 }
 
 app.whenReady().then(() => {
@@ -120,4 +123,6 @@ app.on('window-all-closed', () => {
 app.on('will-quit', () => {
   disposeIpc?.()
   disposeIpc = null
+  disposeStudio?.()
+  disposeStudio = null
 })

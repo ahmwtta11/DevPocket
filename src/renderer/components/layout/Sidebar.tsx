@@ -1,6 +1,7 @@
 import { Link, NavLink } from 'react-router-dom'
 import {
   ClockArrowUp,
+  Code2,
   Info,
   LayoutDashboard,
   Library,
@@ -17,6 +18,7 @@ import { cn } from '@/lib/utils'
 const navItems = [
   { to: '/', labelKey: 'nav.dashboard', icon: LayoutDashboard, end: true },
   { to: '/tools', labelKey: 'nav.allTools', icon: Library, end: false },
+  { to: '/studio', labelKey: 'nav.studio', icon: Code2, end: true, badgeKey: 'nav.studioNew' },
   { to: '/favorites', labelKey: 'nav.favorites', icon: Star, end: true },
   { to: '/recent', labelKey: 'nav.recent', icon: ClockArrowUp, end: true },
   { to: '/settings', labelKey: 'nav.settings', icon: Settings, end: true },
@@ -67,6 +69,11 @@ export function Sidebar() {
                       aria-hidden="true"
                     />
                     <span className="min-w-0 flex-1 truncate">{t(item.labelKey)}</span>
+                    {'badgeKey' in item && item.badgeKey && (
+                      <span className="rounded-md border border-line px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-teal">
+                        {t(item.badgeKey)}
+                      </span>
+                    )}
                     {item.to === '/favorites' && favoriteCount > 0 && (
                       <span className="rounded-md bg-surface px-1.5 py-0.5 text-[10px] tabular-nums text-muted ring-1 ring-line">
                         {favoriteCount}
