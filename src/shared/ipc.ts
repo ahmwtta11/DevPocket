@@ -138,6 +138,13 @@ export interface DevPocketApi {
   writeClipboard: (text: string) => Promise<boolean>
   writeClipboardImage: (dataUrl: string) => Promise<boolean>
   setTitleBarTheme: (theme: TitleBarTheme) => Promise<boolean>
+  window: {
+    minimize: () => Promise<void>
+    toggleMaximize: () => Promise<void>
+    close: () => Promise<void>
+    isMaximized: () => Promise<boolean>
+    onMaximizedChange: (callback: (value: boolean) => void) => () => void
+  }
   httpRequest: (payload: HttpRequestPayload) => Promise<HttpResponseData>
   checkForUpdates: () => Promise<boolean>
   downloadUpdate: () => Promise<boolean>

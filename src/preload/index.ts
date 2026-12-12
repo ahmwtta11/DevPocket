@@ -9,6 +9,17 @@ const api: DevPocketApi = {
   writeClipboard: (text) => ipcRenderer.invoke('clipboard:write', text),
   writeClipboardImage: (dataUrl) => ipcRenderer.invoke('clipboard:write-image', dataUrl),
   setTitleBarTheme: (theme) => ipcRenderer.invoke('window:titlebar-theme', theme),
+  window: {
+    minimize: () => ipcRenderer.invoke('window:minimize'),
+    toggleMaximize: () => ipcRenderer.invoke('window:toggle-maximize'),
+    close: () => ipcRenderer.invoke('window:close'),
+    isMaximized: () => ipcRenderer.invoke('window:is-maximized'),
+    onMaximizedChange: (callback) => {
+      const listener = (_event: unknown, value: boolean) => callback(value)
+      ipcRenderer.on('window:maximized', listener)
+      return () => ipcRenderer.removeListener('window:maximized', listener)
+    }
+  },
   httpRequest: (payload) => ipcRenderer.invoke('http:request', payload),
   checkForUpdates: () => ipcRenderer.invoke('app:check-for-updates'),
   downloadUpdate: () => ipcRenderer.invoke('app:download-update'),

@@ -42,12 +42,7 @@ function createWindow(): void {
     backgroundColor: '#050506',
     autoHideMenuBar: true,
     icon: getIconPath(),
-    titleBarStyle: 'hidden',
-    titleBarOverlay: {
-      color: '#050506',
-      symbolColor: '#FFFFFF',
-      height: 48
-    },
+    frame: false,
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       contextIsolation: true,
@@ -66,6 +61,13 @@ function createWindow(): void {
 
   mainWindow.on('closed', () => {
     mainWindow = null
+  })
+
+  mainWindow.on('maximize', () => {
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('window:maximized', true)
+  })
+  mainWindow.on('unmaximize', () => {
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('window:maximized', false)
   })
 
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {

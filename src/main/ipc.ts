@@ -287,6 +287,26 @@ export function registerIpcHandlers(getMainWindow: () => BrowserWindow | null): 
     return true
   })
 
+  ipcMain.handle('window:minimize', (event): void => {
+    assertTrustedSender(event)
+    getMainWindow()?.minimize()
+  })
+  ipcMain.handle('window:toggle-maximize', (event): void => {
+    assertTrustedSender(event)
+    const window = getMainWindow()
+    if (!window) return
+    if (window.isMaximized()) window.unmaximize()
+    else window.maximize()
+  })
+  ipcMain.handle('window:close', (event): void => {
+    assertTrustedSender(event)
+    getMainWindow()?.close()
+  })
+  ipcMain.handle('window:is-maximized', (event): boolean => {
+    assertTrustedSender(event)
+    return getMainWindow()?.isMaximized() ?? false
+  })
+
   return () => {
     const channels = [
       'app:info',
@@ -296,6 +316,10 @@ export function registerIpcHandlers(getMainWindow: () => BrowserWindow | null): 
       'clipboard:write',
       'clipboard:write-image',
       'window:titlebar-theme',
+      'window:minimize',
+      'window:toggle-maximize',
+      'window:close',
+      'window:is-maximized',
       'http:request',
       'app:check-for-updates',
       'app:download-update',
