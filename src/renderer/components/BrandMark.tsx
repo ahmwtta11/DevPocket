@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import brandMarkSvgRaw from '@/assets/brand-mark.svg?raw'
+import brandMarkUrl from '@/assets/logo1.png'
 import { cn } from '@/lib/utils'
 import { useChristmas } from '@/stores/christmas'
 
@@ -8,19 +8,16 @@ interface BrandMarkProps {
   className?: string
 }
 
-const brandMarkSvg = brandMarkSvgRaw
-  .replace(/<path d="M0 5120[^>]*\/>/, '')
-  .replace(/width="1024\.000000pt"/g, 'width="100%"')
-  .replace(/height="1024\.000000pt"/g, 'height="100%"')
-  .replace(/fill="#000000"/g, 'fill="currentColor"')
-
 export function BrandMark({ size = 34, className }: BrandMarkProps) {
   return (
-    <span
+    <img
+      src={brandMarkUrl}
+      width={size}
+      height={size}
+      alt=""
       aria-hidden="true"
-      className={cn('inline-flex shrink-0 items-center justify-center text-ink', className)}
-      style={{ width: size, height: size }}
-      dangerouslySetInnerHTML={{ __html: brandMarkSvg }}
+      draggable={false}
+      className={cn('shrink-0 rounded-[23%] object-cover', className)}
     />
   )
 }
@@ -32,12 +29,12 @@ export function Brand({ compact = false }: { compact?: boolean }) {
       to="/"
       aria-label="DevPocket dashboard"
       className={cn(
-        'titlebar-no-drag relative flex min-w-0 items-center gap-2.5 rounded-lg transition-opacity hover:opacity-90',
+        'titlebar-no-drag flex min-w-0 items-center gap-2.5 rounded-lg transition-opacity hover:opacity-90',
         compact && 'justify-center'
       )}
     >
       <span className="relative inline-block">
-        <BrandMark size={compact ? 32 : 36} className="ring-1 ring-line-strong shadow-[0_6px_18px_rgba(0,0,0,0.45)] rounded-[23%] overflow-hidden" />
+        <BrandMark size={compact ? 32 : 36} className="ring-1 ring-line-strong shadow-[0_6px_18px_rgba(0,0,0,0.45)]" />
         {christmas && (
           <svg
             viewBox="0 0 40 24"
