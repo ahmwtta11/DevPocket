@@ -1170,6 +1170,26 @@ export const tools: ToolDefinition[] = [
     keywords: ['zip', 'archive', 'inspect', 'entries', 'arşiv']
   },
   {
+    id: 'folder-zip',
+    path: '/tools/folder-zip',
+    category: 'files',
+    icon: FileArchive,
+    accent: 'teal',
+    nameKey: 'tool.folder-zip.name',
+    descriptionKey: 'tool.folder-zip.desc',
+    keywords: ['zip', 'folder', 'archive', 'compress', 'klasör', 'arşiv']
+  },
+  {
+    id: 'file-cipher',
+    path: '/tools/file-cipher',
+    category: 'security',
+    icon: LockKeyhole,
+    accent: 'amber',
+    nameKey: 'tool.file-cipher.name',
+    descriptionKey: 'tool.file-cipher.desc',
+    keywords: ['encrypt', 'decrypt', 'cipher', 'aes', 'password', 'şifre', 'şifrele']
+  },
+  {
     id: 'keyboard-shortcuts',
     path: '/tools/keyboard-shortcuts',
     category: 'productivity',

@@ -71,6 +71,7 @@ import {
   PdfSplitterTool,
   ZipInspectorTool
 } from './FileTools'
+import { FolderZipTool, FileCipherTool } from './NewFileTools'
 import {
   KeyboardShortcutsTool,
   MarkdownEditorTool,
@@ -176,6 +177,8 @@ export const toolComponents: Record<string, React.ComponentType> = {
   'pdf-merger': PdfMergerTool,
   'pdf-splitter': PdfSplitterTool,
   'zip-inspector': ZipInspectorTool,
+  'folder-zip': FolderZipTool,
+  'file-cipher': FileCipherTool,
   'keyboard-shortcuts': KeyboardShortcutsTool,
   'markdown-editor': MarkdownEditorTool,
   'json-schema-generator': JsonSchemaGeneratorTool,
