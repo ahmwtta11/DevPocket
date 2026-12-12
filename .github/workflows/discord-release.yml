@@ -25,7 +25,7 @@ jobs:
         run: |
           node -e "
           const content = process.env.EVENT_NAME === 'release'
-            ? '🚀 Yeni DevPocket sürümü yayınlandı! ' + (process.env.TITLE || '') + ' (' + (process.env.TAG || '') + ') ' + (process.env.URL || '')
+            ? '🚀 Yeni DevPocket sürümü yayınlandı! ' + (process.env.TITLE || '') + ' (' + (process.env.TAG || '') + ')\nSürüm: ' + (process.env.URL || '') + '\nWeb sitesi: https://devpocket1-eta.vercel.app\n||@everyone||'
             : (process.env.MESSAGE || 'Test mesajı');
           fetch(process.env.WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content }) })
             .then(r => { console.log('HTTP', r.status); process.exit(r.ok ? 0 : 1); })
