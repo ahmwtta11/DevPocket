@@ -203,16 +203,14 @@ export function AboutPage() {
             <p className="mt-0.5 text-[11px] text-muted">https://discord.gg/RKAS8WeAH8</p>
           </div>
         </div>
-        <button
-          type="button"
-          disabled
-          aria-disabled="true"
-          className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2 text-[12px] font-semibold text-muted"
-          style={{ cursor: 'not-allowed', opacity: 0.6 }}
+        <a
+          href="https://discord.gg/RKAS8WeAH8"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-transparent bg-[#5865F2] px-4 py-2 text-[12px] font-semibold text-white transition hover:bg-[#4752C4]"
         >
-          <LockKeyhole size={14} aria-hidden="true" />
-          Kilitli
-        </button>
+          Katıl
+        </a>
       </div>
 
       <footer className="flex flex-col items-center gap-1 py-8 text-center">
