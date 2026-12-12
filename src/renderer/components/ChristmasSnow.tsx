@@ -11,6 +11,9 @@ interface Flake {
   phase: number
   opacity: number
   layer: number
+  rot: number
+  rotSpeed: number
+  sparkle: number
 }
 
 export function ChristmasSnow() {
@@ -38,54 +41,93 @@ export function ChristmasSnow() {
     }
     resize()
 
-    const count = Math.min(220, Math.floor((width * height) / 6000))
+    const count = Math.min(320, Math.floor((width * height) / 4500))
     const flakes: Flake[] = Array.from({ length: count }, () => {
-      const layer = Math.random() < 0.33 ? 0 : Math.random() < 0.66 ? 1 : 2
+      const layer = Math.random() < 0.4 ? 0 : Math.random() < 0.75 ? 1 : 2
       return {
         x: Math.random() * width,
         y: Math.random() * height,
-        r: layer === 0 ? 0.8 + Math.random() * 1.2 : layer === 1 ? 1.6 + Math.random() * 1.8 : 2.6 + Math.random() * 2.4,
-        speed: layer === 0 ? 0.3 + Math.random() * 0.6 : layer === 1 ? 0.7 + Math.random() * 1.0 : 1.1 + Math.random() * 1.6,
-        drift: -0.4 + Math.random() * 0.8,
-        sway: 0.4 + Math.random() * 0.8,
+        r: layer === 0 ? 0.6 + Math.random() * 1.1 : layer === 1 ? 1.4 + Math.random() * 1.6 : 2.4 + Math.random() * 2.2,
+        speed: layer === 0 ? 0.25 + Math.random() * 0.5 : layer === 1 ? 0.6 + Math.random() * 0.9 : 1.0 + Math.random() * 1.4,
+        drift: -0.3 + Math.random() * 0.6,
+        sway: 0.3 + Math.random() * 0.7,
         phase: Math.random() * Math.PI * 2,
-        opacity: layer === 0 ? 0.25 + Math.random() * 0.35 : layer === 1 ? 0.45 + Math.random() * 0.35 : 0.6 + Math.random() * 0.35,
-        layer
+        opacity: layer === 0 ? 0.2 + Math.random() * 0.3 : layer === 1 ? 0.4 + Math.random() * 0.35 : 0.55 + Math.random() * 0.4,
+        layer,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.02,
+        sparkle: Math.random()
       }
     })
 
-    const wind = 0.15
     let raf = 0
-    let t = 0
-    const tick = () => {
-      t += 0.016
+    let last = performance.now()
+    let wind = 0.12
+    let windTarget = 0.12
+    let windTimer = 0
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000)
+      last = now
+      windTimer -= dt
+      if (windTimer <= 0) {
+        windTarget = -0.3 + Math.random() * 0.6
+        windTimer = 2 + Math.random() * 4
+      }
+      wind += (windTarget - wind) * dt * 0.6
+
       ctx.clearRect(0, 0, width, height)
       for (const f of flakes) {
-        f.phase += 0.01
-        f.y += f.speed
-        f.x += f.drift + Math.sin(f.phase) * f.sway * 0.15 + wind
-        if (f.y > height + 10) {
-          f.y = -10
+        f.phase += dt * (0.6 + f.layer * 0.2)
+        f.rot += f.rotSpeed
+        f.y += f.speed * (0.9 + 0.2 * Math.sin(f.phase * 0.5))
+        f.x += (f.drift + Math.sin(f.phase) * f.sway * 0.12 + wind) * (1 - f.layer * 0.15)
+        f.sparkle = (f.sparkle + dt * 0.4) % 1
+
+        if (f.y > height + 12) {
+          f.y = -12
           f.x = Math.random() * width
         }
-        if (f.x > width + 10) f.x = -10
-        if (f.x < -10) f.x = width + 10
+        if (f.x > width + 12) f.x = -12
+        if (f.x < -12) f.x = width + 12
 
-        ctx.beginPath()
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2)
-        // soft glow for foreground flakes
+        const sparkleBoost = f.sparkle > 0.92 ? 1.6 : 1
+        const alpha = Math.min(1, f.opacity * sparkleBoost)
+
         if (f.layer === 2) {
-          const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 3)
-          g.addColorStop(0, `rgba(255,255,255,${f.opacity})`)
+          const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 4)
+          g.addColorStop(0, `rgba(255,255,255,${alpha})`)
+          g.addColorStop(0.4, `rgba(255,255,255,${alpha * 0.35})`)
           g.addColorStop(1, 'rgba(255,255,255,0)')
           ctx.fillStyle = g
-          ctx.arc(f.x, f.y, f.r * 3, 0, Math.PI * 2)
-          ctx.fill()
           ctx.beginPath()
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2)
+          ctx.arc(f.x, f.y, f.r * 4, 0, Math.PI * 2)
+          ctx.fill()
         }
-        ctx.fillStyle = `rgba(255,255,255,${f.opacity})`
-        ctx.fill()
+
+        // crystalline flake
+        ctx.save()
+        ctx.translate(f.x, f.y)
+        ctx.rotate(f.rot)
+        ctx.strokeStyle = `rgba(255,255,255,${alpha})`
+        ctx.lineWidth = f.layer === 0 ? 0.6 : 1
+        ctx.beginPath()
+        const arms = 6
+        for (let i = 0; i < arms; i++) {
+          const a = (i / arms) * Math.PI * 2
+          ctx.moveTo(0, 0)
+          ctx.lineTo(Math.cos(a) * f.r * 2, Math.sin(a) * f.r * 2)
+          // small branches
+          const bx = Math.cos(a) * f.r * 1.2
+          const by = Math.sin(a) * f.r * 1.2
+          const pa = a + Math.PI / 6
+          const ma = a - Math.PI / 6
+          ctx.moveTo(bx, by)
+          ctx.lineTo(bx + Math.cos(pa) * f.r * 0.6, by + Math.sin(pa) * f.r * 0.6)
+          ctx.moveTo(bx, by)
+          ctx.lineTo(bx + Math.cos(ma) * f.r * 0.6, by + Math.sin(ma) * f.r * 0.6)
+        }
+        ctx.stroke()
+        ctx.restore()
       }
       raf = requestAnimationFrame(tick)
     }
