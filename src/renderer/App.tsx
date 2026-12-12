@@ -14,6 +14,9 @@ import { RecentPage } from '@/pages/RecentPage'
 import { SettingsPage } from '@/pages/SettingsPage'
 import { AboutPage } from '@/pages/AboutPage'
 import { StudioPage } from '@/pages/StudioPage'
+import { TasksPage } from '@/pages/TasksPage'
+import { ShopPage } from '@/pages/ShopPage'
+import { PluginsPage } from '@/pages/PluginsPage'
 import { ToolPage } from '@/pages/ToolPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 
@@ -50,6 +53,9 @@ function App() {
                 <Route path="tools" element={<AllToolsPage />} />
                 <Route path="tools/:toolId" element={<ToolPage />} />
                 <Route path="favorites" element={<FavoritesPage />} />
+              <Route path="tasks" element={<TasksPage />} />
+              <Route path="shop" element={<ShopPage />} />
+              <Route path="plugins" element={<PluginsPage />} />
                 <Route path="recent" element={<RecentPage />} />
                 <Route path="settings" element={<SettingsPage />} />
                 <Route path="about" element={<AboutPage />} />
