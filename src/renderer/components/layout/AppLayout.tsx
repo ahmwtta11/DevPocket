@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/Button'
 import { Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { usePreferences } from '@/stores/preferences'
-import { useGamification } from '@/stores/gamification'
 import { useI18n } from '@/i18n'
 import { ErrorBoundary } from '@/components/ErrorBoundary'
 import { CommandPalette } from '@/components/CommandPalette'
@@ -19,9 +18,6 @@ export function AppLayout() {
   const location = useLocation()
   const mainRef = useRef<HTMLElement>(null)
   const language = usePreferences((state) => state.language)
-  const activePattern = useGamification((state) => state.activePattern)
-  const activeTheme = useGamification((state) => state.activeTheme)
-  const setStudioVisited = useGamification((state) => state.setStudioVisited)
   const { t } = useI18n()
   const isStudio = location.pathname === '/studio'
   const [updateOpen, setUpdateOpen] = useState(false)
@@ -49,21 +45,11 @@ export function AppLayout() {
   useGlobalHotkeys()
 
   useEffect(() => {
-    const root = document.documentElement
-    root.classList.remove('theme-violet', 'theme-emerald', 'theme-amber', 'theme-rose')
-    if (activeTheme !== 'default') root.classList.add(`theme-${activeTheme}`)
-  }, [activeTheme])
-
-  useEffect(() => {
-    if (location.pathname === '/studio') setStudioVisited()
-  }, [location.pathname, setStudioVisited])
-
-  useEffect(() => {
     mainRef.current?.scrollTo({ top: 0 })
   }, [location.pathname])
 
   return (
-    <div className={`flex h-screen w-screen overflow-hidden bg-canvas text-ink pattern-${activePattern}`}>
+    <div className="flex h-screen w-screen overflow-hidden bg-canvas text-ink">
       <Modal
         open={updateOpen}
         onClose={() => setUpdateOpen(false)}

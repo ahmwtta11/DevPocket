@@ -1,5 +1,4 @@
 import { extraEn, extraTr } from './extra'
-import { gamificationEn, gamificationTr } from './gamification'
 
 /* Internationalisation dictionaries. Values use {placeholder} tokens. */
 
@@ -893,9 +892,9 @@ const baseTr = {
   "qr.fileName": "devpocket-qr.png"
 }
 
-export const en = { ...baseEn, ...extraEn, ...gamificationEn }
+export const en = { ...baseEn, ...extraEn }
 
-export const tr = { ...baseTr, ...extraTr, ...gamificationTr }
+export const tr = { ...baseTr, ...extraTr }
 
 export type TranslationKey = keyof typeof en
 

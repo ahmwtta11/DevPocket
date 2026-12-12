@@ -5,11 +5,8 @@ import {
   Info,
   LayoutDashboard,
   Library,
-  Puzzle,
   Settings,
-  ShoppingBag,
-  Star,
-  Target
+  Star
 } from 'lucide-react'
 import { useI18n } from '@/i18n'
 import { useAppVersion } from '@/stores/app-info'
@@ -23,9 +20,6 @@ const navItems = [
   { to: '/tools', labelKey: 'nav.allTools', icon: Library, end: false },
   { to: '/studio', labelKey: 'nav.studio', icon: Code2, end: true, badgeKey: 'nav.studioNew' },
   { to: '/favorites', labelKey: 'nav.favorites', icon: Star, end: true },
-  { to: '/tasks', labelKey: 'nav.tasks', icon: Target, end: true },
-  { to: '/shop', labelKey: 'nav.shop', icon: ShoppingBag, end: true },
-  { to: '/plugins', labelKey: 'nav.plugins', icon: Puzzle, end: true },
   { to: '/recent', labelKey: 'nav.recent', icon: ClockArrowUp, end: true },
   { to: '/settings', labelKey: 'nav.settings', icon: Settings, end: true },
   { to: '/about', labelKey: 'nav.about', icon: Info, end: true }

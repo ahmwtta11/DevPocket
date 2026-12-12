@@ -433,29 +433,6 @@
   animation: dp-fade-up 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Pattern backgrounds */
-.pattern-dots .app-backdrop { background-image: radial-gradient(var(--dp-grid-dot) 1px, transparent 1px); background-size: 18px 18px; }
-.pattern-stripes .app-backdrop { background-image: repeating-linear-gradient(45deg, var(--dp-grid-dot) 0, var(--dp-grid-dot) 1px, transparent 1px, transparent 12px); }
-.pattern-grid .app-backdrop { background-image: linear-gradient(var(--dp-grid-dot) 1px, transparent 1px), linear-gradient(90deg, var(--dp-grid-dot) 1px, transparent 1px); background-size: 24px 24px; }
-.pattern-waves .app-backdrop { background-image: repeating-linear-gradient(0deg, var(--dp-grid-dot) 0, var(--dp-grid-dot) 1px, transparent 1px, transparent 16px); }
-.pattern-stars .app-backdrop { background-image: radial-gradient(var(--dp-grid-dot) 1px, transparent 1px), radial-gradient(var(--dp-grid-dot) 1px, transparent 1px); background-size: 30px 30px, 50px 50px; background-position: 0 0, 15px 15px; }
-.pattern-hex .app-backdrop { background-image: radial-gradient(var(--dp-grid-dot) 1.5px, transparent 1.5px); background-size: 20px 20px; }
-
-/* Pattern previews */
-.pattern-preview-none { background: var(--dp-canvas); }
-.pattern-preview-dots { background-image: radial-gradient(var(--dp-muted) 1px, transparent 1px); background-size: 12px 12px; background-color: var(--dp-canvas); }
-.pattern-preview-stripes { background-image: repeating-linear-gradient(45deg, var(--dp-muted) 0, var(--dp-muted) 1px, transparent 1px, transparent 8px); background-color: var(--dp-canvas); }
-.pattern-preview-grid { background-image: linear-gradient(var(--dp-muted) 1px, transparent 1px), linear-gradient(90deg, var(--dp-muted) 1px, transparent 1px); background-size: 12px 12px; background-color: var(--dp-canvas); }
-.pattern-preview-waves { background-image: repeating-linear-gradient(0deg, var(--dp-muted) 0, var(--dp-muted) 1px, transparent 1px, transparent 10px); background-color: var(--dp-canvas); }
-.pattern-preview-stars { background-image: radial-gradient(var(--dp-muted) 1px, transparent 1px); background-size: 10px 10px; background-color: var(--dp-canvas); }
-.pattern-preview-hex { background-image: radial-gradient(var(--dp-muted) 1.5px, transparent 1.5px); background-size: 14px 14px; background-color: var(--dp-canvas); }
-
-/* Color themes */
-.theme-violet { --dp-accent: #8b5cf6; --dp-accent-strong: #a78bfa; --dp-teal: #c4b5fd; --dp-glow: rgba(139,92,246,0.18); }
-.theme-emerald { --dp-accent: #10b981; --dp-accent-strong: #34d399; --dp-teal: #6ee7b7; --dp-glow: rgba(16,185,129,0.18); }
-.theme-amber { --dp-accent: #f59e0b; --dp-accent-strong: #fbbf24; --dp-teal: #fcd34d; --dp-glow: rgba(245,158,11,0.18); }
-.theme-rose { --dp-accent: #f43f5e; --dp-accent-strong: #fb7185; --dp-teal: #fda4af; --dp-glow: rgba(244,63,94,0.18); }
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
