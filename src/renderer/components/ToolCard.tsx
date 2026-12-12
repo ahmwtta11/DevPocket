@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
-import { Star } from 'lucide-react'
+import { LockKeyhole, Star } from 'lucide-react'
 import { useI18n } from '@/i18n'
 import { usePreferences } from '@/stores/preferences'
 import { useToastStore } from '@/stores/toast'
 import { categories, type ToolDefinition } from '@/data/tools'
 import { accentStyles } from '@/types'
 import { cn } from '@/lib/utils'
+import { WEB_DEMO } from '@/lib/demo'
 
 interface ToolCardProps {
   tool: ToolDefinition
@@ -69,21 +70,31 @@ export function ToolCard({ tool, compact = false, showCategory = true }: ToolCar
           </span>
         </span>
       </Link>
-      <button
-        type="button"
-        onClick={handleFavorite}
-        aria-label={t(favorite ? 'common.removeFavorite' : 'common.addFavorite')}
-        aria-pressed={favorite}
-        title={t(favorite ? 'common.removeFavorite' : 'common.addFavorite')}
-        className={cn(
-          'absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-lg transition-all',
-          favorite
-            ? 'text-warning hover:bg-warning/10'
-            : 'text-muted/40 hover:bg-hover hover:text-ink'
-        )}
-      >
-        <Star size={14} fill={favorite ? 'currentColor' : 'none'} aria-hidden="true" />
-      </button>
+      {WEB_DEMO ? (
+        <span
+          title={t('demo.lockedBadge')}
+          aria-label={t('demo.lockedBadge')}
+          className="absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-lg text-muted/50"
+        >
+          <LockKeyhole size={13} aria-hidden="true" />
+        </span>
+      ) : (
+        <button
+          type="button"
+          onClick={handleFavorite}
+          aria-label={t(favorite ? 'common.removeFavorite' : 'common.addFavorite')}
+          aria-pressed={favorite}
+          title={t(favorite ? 'common.removeFavorite' : 'common.addFavorite')}
+          className={cn(
+            'absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-lg transition-all',
+            favorite
+              ? 'text-warning hover:bg-warning/10'
+              : 'text-muted/40 hover:bg-hover hover:text-ink'
+          )}
+        >
+          <Star size={14} fill={favorite ? 'currentColor' : 'none'} aria-hidden="true" />
+        </button>
+      )}
     </div>
   )
 }
@@ -104,7 +115,17 @@ export function ToolLinkRow({ tool }: { tool: ToolDefinition }) {
         <span className="block truncate text-[13px] font-medium text-ink">{t(tool.nameKey)}</span>
         <span className="mt-0.5 block truncate text-[11px] text-muted">{t(tool.descriptionKey)}</span>
       </span>
-      <span className="text-[10px] text-muted/50 transition group-hover:text-accent-strong">↗</span>
+      {WEB_DEMO ? (
+        <span
+          title={t('demo.lockedBadge')}
+          aria-label={t('demo.lockedBadge')}
+          className="text-muted/50"
+        >
+          <LockKeyhole size={12} aria-hidden="true" />
+        </span>
+      ) : (
+        <span className="text-[10px] text-muted/50 transition group-hover:text-accent-strong">↗</span>
+      )}
     </Link>
   )
 }

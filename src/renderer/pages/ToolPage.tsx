@@ -7,6 +7,7 @@ import { useToastStore } from '@/stores/toast'
 import { categories, getToolById, tools } from '@/data/tools'
 import { accentStyles } from '@/types'
 import { cn } from '@/lib/utils'
+import { WEB_DEMO } from '@/lib/demo'
 import { ShortcutKeys } from '@/components/Kbd'
 import { Button } from '@/components/ui/Button'
 import { toolComponents } from '@/tools'
@@ -117,7 +118,27 @@ export function ToolPage() {
         </div>
       </div>
 
-      {ToolComponent ? (
+      {WEB_DEMO ? (
+        <div className="dp-card flex flex-col items-center gap-3 p-8 text-center">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-card text-muted ring-1 ring-line">
+            <LockKeyhole size={22} strokeWidth={1.7} aria-hidden="true" />
+          </span>
+          <h2 className="text-base font-semibold tracking-[-0.02em] text-ink">
+            {t('demo.lockedTitle')}
+          </h2>
+          <p className="max-w-md text-[12.5px] leading-relaxed text-muted">
+            {t('demo.lockedDesc')}
+          </p>
+          <a
+            href="https://devpocket1-eta.vercel.app/#dl"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-1 inline-flex h-9 items-center rounded-lg bg-ink px-4 text-[12.5px] font-medium text-canvas transition hover:opacity-90"
+          >
+            {t('demo.download')}
+          </a>
+        </div>
+      ) : ToolComponent ? (
         <ToolComponent />
       ) : (
         <div className="dp-card p-8 text-center text-sm text-muted">{t('notFound.desc')}</div>
