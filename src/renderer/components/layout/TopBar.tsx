@@ -8,12 +8,10 @@ import {
   Moon,
   Search,
   Settings,
-  Snowflake,
   Sun,
   X
 } from 'lucide-react'
 import { useI18n } from '@/i18n'
-import { useChristmas } from '@/stores/christmas'
 import { usePreferences, type ThemePreference } from '@/stores/preferences'
 import { useUiStore } from '@/stores/ui'
 import { getToolById } from '@/data/tools'
@@ -40,8 +38,6 @@ export function TopBar() {
   const theme = usePreferences((state) => state.theme)
   const setTheme = usePreferences((state) => state.setTheme)
   const setLanguage = usePreferences((state) => state.setLanguage)
-  const christmas = useChristmas((state) => state.enabled)
-  const toggleChristmas = useChristmas((state) => state.toggle)
 
   const tool = getToolById(toolId)
   const pageKey = pageTitles[location.pathname]
@@ -146,19 +142,6 @@ export function TopBar() {
         >
           <Settings size={15} />
         </Button>
-
-        <button
-          type="button"
-          onClick={toggleChristmas}
-          className={cn(
-            'flex h-8 w-8 items-center justify-center rounded-lg transition',
-            christmas ? 'bg-accent/15 text-accent-strong' : 'text-muted hover:bg-hover hover:text-ink'
-          )}
-          aria-label="Christmas effect"
-          title="Christmas effect"
-        >
-          <Snowflake size={14} />
-        </button>
 
         <div className="mx-0.5 h-4 w-px bg-line" />
 

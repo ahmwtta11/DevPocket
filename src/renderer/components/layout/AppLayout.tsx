@@ -11,7 +11,6 @@ import { CommandPalette } from '@/components/CommandPalette'
 import { WelcomeDialog } from '@/components/WelcomeDialog'
 import { Sidebar } from './Sidebar'
 import { TopBar } from './TopBar'
-import { ChristmasSnow } from '@/components/ChristmasSnow'
 import { useGlobalHotkeys } from '@/hooks/useGlobalHotkeys'
 
 export function AppLayout() {
@@ -85,7 +84,6 @@ export function AppLayout() {
             : 'Do you want to download it now?'}
         </p>
       </Modal>
-      <ChristmasSnow />
       <Sidebar className="relative z-10" />
       <div className="relative z-10 flex min-w-0 flex-1 flex-col">
         <TopBar />
