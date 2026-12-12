@@ -302,6 +302,23 @@ export function StudioPage() {
     flash(`${activeFile.name} kaydedildi`)
   }, [activeFile, saveFile, flash])
 
+  const closeAllTabs = useCallback(() => {
+    setFiles([])
+    setActivePath(null)
+  }, [])
+
+  const reloadActive = useCallback(async () => {
+    if (!activeFile) return flash('Açık dosya yok')
+    try {
+      const result = await api.readFile(activeFile.path)
+      setFiles((prev) => prev.map((file) => (file.path === activeFile.path ? { ...file, content: result.text ?? '', dirty: false } : file)))
+      editorRef.current?.setDoc(result.text ?? '')
+      flash('Dosya yeniden yüklendi')
+    } catch {
+      flash('Dosya okunamadı')
+    }
+  }, [activeFile, api, flash])
+
   const closeTab = useCallback((path: string) => {
     setFiles((prev) => {
       const index = prev.findIndex((file) => file.path === path)
@@ -520,6 +537,20 @@ export function StudioPage() {
         event.preventDefault()
         void saveAll()
       }
+      if (mod && !event.shiftKey && event.key.toLowerCase() === 'w') {
+        event.preventDefault()
+        if (activePath) closeTab(activePath)
+      }
+      if (mod && event.key === '`') {
+        event.preventDefault()
+        setTerminalOpen((prev) => !prev)
+        void ensureTerminal()
+      }
+      if (mod && event.key.toLowerCase() === 'g' && !event.shiftKey) {
+        event.preventDefault()
+        const line = window.prompt('Satıra git:', String(cursor.line))
+        if (line) editorRef.current?.goToLine(Number(line))
+      }
       if (event.key === 'Escape') {
         setQuickOpen(false)
         setMenu(null)
@@ -585,9 +616,9 @@ export function StudioPage() {
     })
 
   return (
-    <div className="relative flex h-full min-h-0 gap-2 p-2">
+    <div className="relative flex h-full min-h-0 overflow-hidden">
       {/* Explorer */}
-      <aside className="flex w-48 shrink-0 flex-col rounded-xl border border-line bg-card/70">
+      <aside className="flex w-52 shrink-0 flex-col border-r border-line bg-surface/40">
         <div className="flex items-center justify-between border-b border-line px-3 py-2">
           <span className="text-[9.5px] font-semibold uppercase tracking-[0.14em] text-muted/70">Gezgin</span>
           <div className="flex items-center gap-0.5">
@@ -643,7 +674,7 @@ export function StudioPage() {
       </aside>
 
       {/* Editor column */}
-      <div className="flex min-w-0 flex-1 flex-col rounded-xl border border-line bg-card/50">
+      <div className="flex min-w-0 flex-1 flex-col bg-canvas">
         <div className="flex h-9 items-center gap-1 overflow-x-auto border-b border-line px-1.5">
           {files.length === 0 && <span className="px-2 text-[11.5px] text-muted/60">Dosya yok</span>}
           {files.map((file) => (
@@ -689,6 +720,22 @@ export function StudioPage() {
             className="rounded-md px-1.5 py-1 text-[10.5px] text-muted hover:bg-hover hover:text-ink"
           >
             JSON
+          </button>
+          <button
+            type="button"
+            onClick={() => void reloadActive()}
+            title="Dosyayı diskten yeniden yükle"
+            className="rounded-md px-1.5 py-1 text-[10.5px] text-muted hover:bg-hover hover:text-ink"
+          >
+            Yenile
+          </button>
+          <button
+            type="button"
+            onClick={closeAllTabs}
+            title="Tüm sekmeleri kapat"
+            className="rounded-md px-1.5 py-1 text-[10.5px] text-muted hover:bg-hover hover:text-ink"
+          >
+            Tümünü kapat
           </button>
           <button
             type="button"
@@ -788,6 +835,17 @@ export function StudioPage() {
             )}
           >
             <GitBranch size={13} /> Git
+          </button>
+          <button
+            type="button"
+            onClick={() => setSettings((prev) => ({ ...prev, lineWrap: !prev.lineWrap }))}
+            title="Kelime kaydırma"
+            className={cn(
+              'rounded-md px-1.5 py-1 text-[10.5px]',
+              settings.lineWrap ? 'bg-hover text-ink' : 'text-muted hover:bg-hover hover:text-ink'
+            )}
+          >
+            Kaydır
           </button>
           <div className="flex-1" />
           <button

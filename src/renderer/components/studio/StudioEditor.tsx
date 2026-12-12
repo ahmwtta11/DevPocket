@@ -2,17 +2,19 @@ import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
 import { Compartment, EditorState } from '@codemirror/state'
 import {
   EditorView,
+  crosshairCursor,
   drawSelection,
   highlightActiveLine,
   highlightActiveLineGutter,
   highlightSpecialChars,
   keymap,
-  lineNumbers
+  lineNumbers,
+  rectangularSelection
 } from '@codemirror/view'
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands'
 import { toggleLineComment } from '@codemirror/commands'
 import { openSearchPanel, closeSearchPanel } from '@codemirror/search'
-import { foldKeymap } from '@codemirror/language'
+import { foldGutter, foldKeymap, indentUnit } from '@codemirror/language'
 import { highlightSelectionMatches, search, searchKeymap } from '@codemirror/search'
 import {
   autocompletion,
@@ -120,11 +122,14 @@ export const StudioEditor = forwardRef<StudioEditorHandle, StudioEditorProps>(fu
       state: EditorState.create({
         doc: '',
         extensions: [
-          gutterConf.of(showLineNumbers ? [lineNumbers(), highlightActiveLineGutter()] : []),
+          gutterConf.of(showLineNumbers ? [lineNumbers(), highlightActiveLineGutter(), foldGutter()] : [foldGutter()]),
           highlightSpecialChars(),
           history(),
           drawSelection(),
+          rectangularSelection(),
+          crosshairCursor(),
           indentOnInput(),
+          indentUnit.of('  '),
           bracketMatching(),
           closeBrackets(),
           autocompletion({ activateOnTyping: true }),
@@ -193,7 +198,7 @@ export const StudioEditor = forwardRef<StudioEditorHandle, StudioEditorProps>(fu
     const view = viewRef.current
     if (!view) return
     view.dispatch({
-      effects: gutterConf.reconfigure(showLineNumbers ? [lineNumbers(), highlightActiveLineGutter()] : [])
+      effects: gutterConf.reconfigure(showLineNumbers ? [lineNumbers(), highlightActiveLineGutter(), foldGutter()] : [foldGutter()])
     })
   }, [showLineNumbers])
 
