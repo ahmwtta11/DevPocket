@@ -16,14 +16,18 @@ jobs:
     steps:
       - name: Send message to Discord
         env:
+          EVENT_NAME: ${{ github.event_name }}
+          TITLE: ${{ github.event.release.name }}
+          TAG: ${{ github.event.release.tag_name }}
+          URL: ${{ github.event.release.html_url }}
+          MESSAGE: ${{ github.event.inputs.message }}
           WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
-          if [ "${{ github.event_name }}" = "release" ]; then
-            TITLE="${{ github.event.release.name }}"
-            TAG="${{ github.event.release.tag_name }}"
-            URL="${{ github.event.release.html_url }}"
-            CONTENT="🚀 Yeni DevPocket sürümü yayınlandı! ${TITLE} (${TAG}) ${URL}"
-          else
-            CONTENT="${{ github.event.inputs.message }}"
-          fi
-          curl -s -o /dev/null -w "%{http_code}" -H "Content-Type: application/json" -X POST "$WEBHOOK" -d "{\"content\":\"${CONTENT}\"}"
+          node -e "
+          const content = process.env.EVENT_NAME === 'release'
+            ? '🚀 Yeni DevPocket sürümü yayınlandı! ' + (process.env.TITLE || '') + ' (' + (process.env.TAG || '') + ') ' + (process.env.URL || '')
+            : (process.env.MESSAGE || 'Test mesajı');
+          fetch(process.env.WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content }) })
+            .then(r => { console.log('HTTP', r.status); process.exit(r.ok ? 0 : 1); })
+            .catch(e => { console.error(e); process.exit(1); });
+          "
