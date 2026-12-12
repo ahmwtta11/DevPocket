@@ -2,6 +2,7 @@ import { join } from 'node:path'
 import { app, BrowserWindow, Menu, session, shell } from 'electron'
 import { registerIpcHandlers } from './ipc'
 import { registerStudioHandlers } from './studio'
+import { initDiscordPresence, disposeDiscordPresence } from './discord'
 
 const isDev = !app.isPackaged
 const devServerUrl = process.env.ELECTRON_RENDERER_URL
@@ -112,6 +113,7 @@ app.whenReady().then(() => {
   session.defaultSession.setPermissionCheckHandler(() => false)
 
   createWindow()
+  initDiscordPresence()
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow()
@@ -123,6 +125,7 @@ app.on('window-all-closed', () => {
 })
 
 app.on('will-quit', () => {
+  disposeDiscordPresence()
   disposeIpc?.()
   disposeIpc = null
   disposeStudio?.()

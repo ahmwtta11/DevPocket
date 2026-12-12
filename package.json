@@ -1,7 +1,7 @@
 {
   "name": "devpocket",
   "productName": "DevPocket",
-  "version": "1.4.2",
+  "version": "1.5.0",
   "description": "A fast, private, all-in-one developer toolkit for Windows.",
   "license": "MIT",
   "author": {
@@ -45,6 +45,7 @@
     "bcryptjs": "^3.0.3",
     "croner": "^11.1.0",
     "cronstrue": "^3.67.0",
+    "discord-rpc": "^4.0.1",
     "electron-updater": "^6.8.11",
     "framer-motion": "12.43.0",
     "lucide-react": "1.90.0",
