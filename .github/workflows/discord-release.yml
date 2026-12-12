@@ -1,0 +1,29 @@
+name: Discord Release Notify
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      message:
+        description: 'Test message to send'
+        required: false
+        default: 'Test mesajı: DevPocket Discord webhook bağlantısı çalışıyor.'
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send message to Discord
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          if [ "${{ github.event_name }}" = "release" ]; then
+            TITLE="${{ github.event.release.name }}"
+            TAG="${{ github.event.release.tag_name }}"
+            URL="${{ github.event.release.html_url }}"
+            CONTENT="🚀 Yeni DevPocket sürümü yayınlandı! ${TITLE} (${TAG}) ${URL}"
+          else
+            CONTENT="${{ github.event.inputs.message }}"
+          fi
+          curl -s -o /dev/null -w "%{http_code}" -H "Content-Type: application/json" -X POST "$WEBHOOK" -d "{\"content\":\"${CONTENT}\"}"
