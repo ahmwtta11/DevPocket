@@ -1,5 +1,7 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
+import { Modal } from '@/components/ui/Modal'
+import { Button } from '@/components/ui/Button'
 import { Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { usePreferences } from '@/stores/preferences'
@@ -17,6 +19,28 @@ export function AppLayout() {
   const language = usePreferences((state) => state.language)
   const { t } = useI18n()
   const isStudio = location.pathname === '/studio'
+  const [updateOpen, setUpdateOpen] = useState(false)
+  const [updateVersion, setUpdateVersion] = useState('')
+  const [updateDownloaded, setUpdateDownloaded] = useState(false)
+
+  useEffect(() => {
+    if (!window.devpocket?.onUpdateStatus) return undefined
+    const unsubscribe = window.devpocket.onUpdateStatus((payload) => {
+      const state = String(payload.state ?? '')
+      if (state === 'available') {
+        setUpdateVersion(String(payload.version ?? ''))
+        setUpdateOpen(true)
+        setUpdateDownloaded(false)
+      }
+      if (state === 'downloaded') {
+        setUpdateDownloaded(true)
+      }
+    })
+    // Check once on startup in the packaged app.
+    void window.devpocket.checkForUpdates().catch(() => undefined)
+    return unsubscribe
+  }, [])
+
   useGlobalHotkeys()
 
   useEffect(() => {
@@ -25,6 +49,41 @@ export function AppLayout() {
 
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-canvas text-ink">
+      <Modal
+        open={updateOpen}
+        onClose={() => setUpdateOpen(false)}
+        title="Update available"
+        description={
+          updateVersion
+            ? `Version ${updateVersion} is ready to download.`
+            : 'A new version is ready to download.'
+        }
+        footer={
+          <div className="flex justify-end gap-2">
+            <Button variant="secondary" onClick={() => setUpdateOpen(false)}>
+              No
+            </Button>
+            <Button
+              onClick={async () => {
+                setUpdateOpen(false)
+                try {
+                  await window.devpocket?.downloadUpdate()
+                } catch {
+                  // ignore
+                }
+              }}
+            >
+              Yes, Update
+            </Button>
+          </div>
+        }
+      >
+        <p className="text-[13px] leading-relaxed text-muted">
+          {updateDownloaded
+            ? 'The update is downloaded. Install it now from Settings.'
+            : 'Do you want to download it now?'}
+        </p>
+      </Modal>
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar />

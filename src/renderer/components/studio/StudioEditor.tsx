@@ -10,6 +10,9 @@ import {
   lineNumbers
 } from '@codemirror/view'
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands'
+import { toggleLineComment } from '@codemirror/commands'
+import { openSearchPanel, closeSearchPanel } from '@codemirror/search'
+import { foldKeymap } from '@codemirror/language'
 import { highlightSelectionMatches, search, searchKeymap } from '@codemirror/search'
 import {
   autocompletion,
@@ -67,6 +70,13 @@ export interface StudioEditorHandle {
   getSelection: () => string
   replaceSelection: (text: string) => void
   focus: () => void
+  openSearch: () => void
+  closeSearch: () => void
+  goToLine: (line: number) => void
+  toggleLineComment: () => void
+  duplicateLine: () => void
+  moveLineUp: () => void
+  moveLineDown: () => void
 }
 
 interface StudioEditorProps {
@@ -74,6 +84,7 @@ interface StudioEditorProps {
   onChange: (value: string) => void
   onSave: () => void
   onRun: () => void
+  onCursorChange?: (line: number, column: number) => void
   fontSize: number
   tabSize: number
   lineWrap: boolean
@@ -87,7 +98,7 @@ const wrapConf = new Compartment()
 const gutterConf = new Compartment()
 
 export const StudioEditor = forwardRef<StudioEditorHandle, StudioEditorProps>(function StudioEditor(
-  { fileName, onChange, onSave, onRun, fontSize, tabSize, lineWrap, showLineNumbers },
+  { fileName, onChange, onSave, onRun, onCursorChange, fontSize, tabSize, lineWrap, showLineNumbers },
   ref
 ) {
   const hostRef = useRef<HTMLDivElement | null>(null)
@@ -95,10 +106,12 @@ export const StudioEditor = forwardRef<StudioEditorHandle, StudioEditorProps>(fu
   const changeRef = useRef(onChange)
   const saveRef = useRef(onSave)
   const runRef = useRef(onRun)
+  const cursorRef = useRef(onCursorChange)
 
   changeRef.current = onChange
   saveRef.current = onSave
   runRef.current = onRun
+  cursorRef.current = onCursorChange
 
   useEffect(() => {
     if (!hostRef.current) return undefined
@@ -131,12 +144,18 @@ export const StudioEditor = forwardRef<StudioEditorHandle, StudioEditorProps>(fu
             ...searchKeymap,
             ...historyKeymap,
             ...completionKeymap,
+            ...foldKeymap,
             indentWithTab,
             { key: 'Mod-s', preventDefault: true, run: () => (saveRef.current(), true) },
             { key: 'Mod-Enter', preventDefault: true, run: () => (runRef.current(), true) }
           ]),
           EditorView.updateListener.of((update) => {
             if (update.docChanged) changeRef.current(update.state.doc.toString())
+            if (update.selectionSet) {
+              const pos = update.state.selection.main.head
+              const line = update.state.doc.lineAt(pos)
+              cursorRef.current?.(line.number, pos - line.from + 1)
+            }
           })
         ]
       })
@@ -219,7 +238,74 @@ export const StudioEditor = forwardRef<StudioEditorHandle, StudioEditorProps>(fu
         view.dispatch({ changes: { from, to, insert: text } })
         view.focus()
       },
-      focus: () => viewRef.current?.focus()
+      focus: () => viewRef.current?.focus(),
+      openSearch: () => {
+        const view = viewRef.current
+        if (!view) return
+        openSearchPanel(view)
+      },
+      closeSearch: () => {
+        const view = viewRef.current
+        if (!view) return
+        closeSearchPanel(view)
+      },
+      goToLine: (line: number) => {
+        const view = viewRef.current
+        if (!view) return
+        const target = Math.max(1, Math.min(line, view.state.doc.lines))
+        const pos = view.state.doc.line(target).from
+        view.dispatch({ selection: { anchor: pos }, scrollIntoView: true })
+        view.focus()
+      },
+      toggleLineComment: () => {
+        const view = viewRef.current
+        if (!view) return
+        toggleLineComment(view)
+        view.focus()
+      },
+      duplicateLine: () => {
+        const view = viewRef.current
+        if (!view) return
+        const { state } = view
+        const line = state.doc.lineAt(state.selection.main.head)
+        view.dispatch({
+          changes: { from: line.to, insert: '\n' + line.text },
+          selection: { anchor: state.selection.main.head + line.text.length + 1 }
+        })
+        view.focus()
+      },
+      moveLineUp: () => {
+        const view = viewRef.current
+        if (!view) return
+        const { state } = view
+        const line = state.doc.lineAt(state.selection.main.head)
+        if (line.number === 1) return
+        const prev = state.doc.line(line.number - 1)
+        view.dispatch({
+          changes: [
+            { from: prev.from, to: prev.to, insert: line.text },
+            { from: line.from, to: line.to, insert: prev.text }
+          ],
+          selection: { anchor: state.selection.main.head - (line.from - prev.from) }
+        })
+        view.focus()
+      },
+      moveLineDown: () => {
+        const view = viewRef.current
+        if (!view) return
+        const { state } = view
+        const line = state.doc.lineAt(state.selection.main.head)
+        if (line.number === state.doc.lines) return
+        const next = state.doc.line(line.number + 1)
+        view.dispatch({
+          changes: [
+            { from: line.from, to: line.to, insert: next.text },
+            { from: next.from, to: next.to, insert: line.text }
+          ],
+          selection: { anchor: state.selection.main.head + (next.from - line.from) }
+        })
+        view.focus()
+      }
     }),
     []
   )

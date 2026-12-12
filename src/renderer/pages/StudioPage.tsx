@@ -83,7 +83,7 @@ interface ChatMessage {
 const SETTINGS_KEY = 'dp-studio-settings'
 
 const DEFAULT_SETTINGS: StudioSettings = {
-  fontSize: 13,
+  fontSize: 14,
   tabSize: 2,
   lineWrap: true,
   showLineNumbers: true,
@@ -136,6 +136,9 @@ export function StudioPage() {
   const [aiInput, setAiInput] = useState('')
   const [aiBusy, setAiBusy] = useState(false)
   const [notice, setNotice] = useState('')
+  const [cursor, setCursor] = useState({ line: 1, column: 1 })
+  const [recentFiles, setRecentFiles] = useState<string[]>([])
+  const [terminalHeight, setTerminalHeight] = useState(220)
   const [quickOpen, setQuickOpen] = useState(false)
   const [quickQuery, setQuickQuery] = useState('')
   const [allFiles, setAllFiles] = useState<string[]>([])
@@ -256,6 +259,7 @@ export function StudioPage() {
 
   const openFile = useCallback(
     async (path: string) => {
+      setRecentFiles((prev) => [path, ...prev.filter((item) => item !== path)].slice(0, 8))
       const open = files.find((file) => file.path === path)
       if (open) {
         setActivePath(path)
@@ -581,9 +585,9 @@ export function StudioPage() {
     })
 
   return (
-    <div className="relative flex h-full min-h-0 gap-3 p-3">
+    <div className="relative flex h-full min-h-0 gap-2 p-2">
       {/* Explorer */}
-      <aside className="flex w-56 shrink-0 flex-col rounded-xl border border-line bg-card/70">
+      <aside className="flex w-48 shrink-0 flex-col rounded-xl border border-line bg-card/70">
         <div className="flex items-center justify-between border-b border-line px-3 py-2">
           <span className="text-[9.5px] font-semibold uppercase tracking-[0.14em] text-muted/70">Gezgin</span>
           <div className="flex items-center gap-0.5">
@@ -616,6 +620,24 @@ export function StudioPage() {
             <p className="px-2 py-3 text-[11.5px] leading-relaxed text-muted/70">
               Klasör aç ya da yeni dosya oluştur.
             </p>
+          )}
+          {recentFiles.length > 0 && (
+            <div className="border-t border-line p-2">
+              <p className="mb-1 text-[9.5px] font-semibold uppercase tracking-[0.14em] text-muted/60">Son dosyalar</p>
+              <div className="flex flex-col gap-0.5">
+                {recentFiles.map((path) => (
+                  <button
+                    key={path}
+                    type="button"
+                    onClick={() => void openFile(path)}
+                    className="truncate rounded-md px-1.5 py-1 text-left text-[10.5px] text-muted hover:bg-hover hover:text-ink"
+                    title={path}
+                  >
+                    {baseName(path)}
+                  </button>
+                ))}
+              </div>
+            </div>
           )}
         </div>
       </aside>
@@ -681,6 +703,57 @@ export function StudioPage() {
           </button>
           <button
             type="button"
+            onClick={() => editorRef.current?.openSearch()}
+            title="Bul (Ctrl+F)"
+            className="rounded-md px-1.5 py-1 text-[10.5px] text-muted hover:bg-hover hover:text-ink"
+          >
+            Bul
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              const line = window.prompt('Satıra git:', String(cursor.line))
+              if (line) editorRef.current?.goToLine(Number(line))
+            }}
+            title="Satıra git (Ctrl+G)"
+            className="rounded-md px-1.5 py-1 text-[10.5px] text-muted hover:bg-hover hover:text-ink"
+          >
+            Satır
+          </button>
+          <button
+            type="button"
+            onClick={() => editorRef.current?.toggleLineComment()}
+            title="Yorum satırı (Ctrl+/)"
+            className="rounded-md px-1.5 py-1 text-[10.5px] text-muted hover:bg-hover hover:text-ink"
+          >
+            //
+          </button>
+          <button
+            type="button"
+            onClick={() => editorRef.current?.duplicateLine()}
+            title="Satırı çoğalt"
+            className="rounded-md px-1.5 py-1 text-[10.5px] text-muted hover:bg-hover hover:text-ink"
+          >
+            Kopyala+
+          </button>
+          <button
+            type="button"
+            onClick={() => editorRef.current?.moveLineUp()}
+            title="Satırı yukarı taşı"
+            className="rounded-md px-1.5 py-1 text-[10.5px] text-muted hover:bg-hover hover:text-ink"
+          >
+            ↑
+          </button>
+          <button
+            type="button"
+            onClick={() => editorRef.current?.moveLineDown()}
+            title="Satırı aşağı taşı"
+            className="rounded-md px-1.5 py-1 text-[10.5px] text-muted hover:bg-hover hover:text-ink"
+          >
+            ↓
+          </button>
+          <button
+            type="button"
             onClick={() => void runActive()}
             title="Çalıştır (Ctrl+Enter)"
             className="flex items-center gap-1.5 rounded-md px-2 py-1 text-[11.5px] text-muted hover:bg-hover hover:text-ink"
@@ -729,7 +802,15 @@ export function StudioPage() {
             )}
             title="Terminal"
           >
-            <Terminal size={13} /> Terminal
+                            <Terminal size={13} /> Terminal
+          </button>
+          <button
+            type="button"
+            onClick={() => setTerminalHeight((value) => (value === 220 ? 420 : value === 420 ? 620 : 220))}
+            title="Terminal yüksekliğini değiştir"
+            className="rounded px-1.5 py-0.5 text-[10px] text-muted hover:bg-hover hover:text-ink"
+          >
+            ⇕
           </button>
           <button
             type="button"
@@ -752,6 +833,7 @@ export function StudioPage() {
               onChange={handleChange}
               onSave={() => void saveActive()}
               onRun={() => void runActive()}
+              onCursorChange={(line, column) => setCursor({ line, column })}
               fontSize={settings.fontSize}
               tabSize={settings.tabSize}
               lineWrap={settings.lineWrap}
@@ -776,12 +858,15 @@ export function StudioPage() {
               {(activeFile?.content.trim() ? activeFile.content.trim().split(/\s+/).length : 0).toLocaleString('tr-TR')} kelime
             </span>
             <span>{(activeFile?.content.length ?? 0).toLocaleString('tr-TR')} karakter</span>
+            <span>
+              Satır {cursor.line}, Sütun {cursor.column}
+            </span>
             <span className="uppercase tracking-wide">{settings.aiProvider}</span>
           </span>
         </div>
 
         {terminalOpen && (
-          <div className="h-52 shrink-0 border-t border-line bg-[#08080a]">
+          <div className="shrink-0 border-t border-line bg-[#08080a]" style={{ height: terminalHeight }}>
             <div className="flex h-7 items-center gap-1 border-b border-line px-2">
               <button
                 type="button"
@@ -852,9 +937,9 @@ export function StudioPage() {
         )}
       </div>
 
-      {/* Side panel */}
+      {/* Side panel (overlay, keeps the editor wide) */}
       {side && (
-        <aside className="flex w-72 shrink-0 flex-col rounded-xl border border-line bg-card/70">
+        <aside className="absolute bottom-2 right-2 top-2 z-20 flex w-80 flex-col rounded-xl border border-line bg-card/95 shadow-2xl backdrop-blur">
           <div className="flex items-center justify-between border-b border-line px-3 py-2">
             <span className="text-[9.5px] font-semibold uppercase tracking-[0.14em] text-muted/70">
               {side === 'git' ? 'Kaynak Denetimi' : side === 'ai' ? 'AI' : 'Ayarlar'}
